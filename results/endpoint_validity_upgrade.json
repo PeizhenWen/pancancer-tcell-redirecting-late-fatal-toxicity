@@ -1,0 +1,2088 @@
+{
+  "script": "04_endpoint_validity_upgrade.py",
+  "reaction_outcome_audit": {
+    "definition_legacy": "Report-level death flag or any reaction outcome 5, plus any severe-infection preferred term, regardless of that term's own outcome.",
+    "definition_reaction_coded": "At least one severe-infection preferred term coded with reaction outcome 5 (fatal). Outcome 6 and blank outcomes are unknown, not fatal.",
+    "legacy_fatal_infection_n": 3325,
+    "co_coded_crs_n": {
+      "n": 1185,
+      "pct_of_legacy": 35.64
+    },
+    "co_coded_icans_n": {
+      "n": 954,
+      "pct_of_legacy": 28.69
+    },
+    "co_coded_crs_or_icans_n": {
+      "n": 1495,
+      "pct_of_legacy": 44.96
+    },
+    "no_crs_no_icans_n": {
+      "n": 1830,
+      "pct_of_legacy": 55.04
+    },
+    "reaction_outcome_fatal_among_legacy_n": {
+      "n": 2143,
+      "pct_of_legacy": 64.45
+    },
+    "explicit_nonfatal_infection_outcome_n": {
+      "n": 334,
+      "pct_of_legacy": 10.05
+    },
+    "unknown_infection_outcome_n": {
+      "n": 848,
+      "pct_of_legacy": 25.5
+    },
+    "reaction_coded_fatal_infection_in_cohort_n": 2143,
+    "by_axis": {
+      "BALL_CD19_CD3": {
+        "n_reports": 8072,
+        "legacy_fatal_inf_n": 504,
+        "legacy_fatal_inf_pct": 6.24,
+        "reaction_coded_fatal_inf_n": 296,
+        "reaction_coded_fatal_inf_pct": 3.67,
+        "legacy_without_crs_icans_n": 337,
+        "legacy_with_crs_n": 107
+      },
+      "BNHL_ALL_CD19_CART": {
+        "n_reports": 5833,
+        "legacy_fatal_inf_n": 558,
+        "legacy_fatal_inf_pct": 9.57,
+        "reaction_coded_fatal_inf_n": 284,
+        "reaction_coded_fatal_inf_pct": 4.87,
+        "legacy_without_crs_icans_n": 230,
+        "legacy_with_crs_n": 279
+      },
+      "BNHL_CD19_CART": {
+        "n_reports": 9743,
+        "legacy_fatal_inf_n": 642,
+        "legacy_fatal_inf_pct": 6.59,
+        "reaction_coded_fatal_inf_n": 410,
+        "reaction_coded_fatal_inf_pct": 4.21,
+        "legacy_without_crs_icans_n": 241,
+        "legacy_with_crs_n": 320
+      },
+      "BNHL_CD20_CD3": {
+        "n_reports": 5765,
+        "legacy_fatal_inf_n": 562,
+        "legacy_fatal_inf_pct": 9.75,
+        "reaction_coded_fatal_inf_n": 384,
+        "reaction_coded_fatal_inf_pct": 6.66,
+        "legacy_without_crs_icans_n": 362,
+        "legacy_with_crs_n": 172
+      },
+      "MM_BCMA_CART": {
+        "n_reports": 7328,
+        "legacy_fatal_inf_n": 390,
+        "legacy_fatal_inf_pct": 5.32,
+        "reaction_coded_fatal_inf_n": 289,
+        "reaction_coded_fatal_inf_pct": 3.94,
+        "legacy_without_crs_icans_n": 203,
+        "legacy_with_crs_n": 147
+      },
+      "MM_BCMA_CD3": {
+        "n_reports": 5619,
+        "legacy_fatal_inf_n": 512,
+        "legacy_fatal_inf_pct": 9.11,
+        "reaction_coded_fatal_inf_n": 389,
+        "reaction_coded_fatal_inf_pct": 6.92,
+        "legacy_without_crs_icans_n": 348,
+        "legacy_with_crs_n": 116
+      },
+      "MM_GPRC5D_CD3": {
+        "n_reports": 2000,
+        "legacy_fatal_inf_n": 60,
+        "legacy_fatal_inf_pct": 3.0,
+        "reaction_coded_fatal_inf_n": 33,
+        "reaction_coded_fatal_inf_pct": 1.65,
+        "legacy_without_crs_icans_n": 32,
+        "legacy_with_crs_n": 28
+      },
+      "SOLID_AMIV_CHEMO": {
+        "n_reports": 1258,
+        "legacy_fatal_inf_n": 30,
+        "legacy_fatal_inf_pct": 2.38,
+        "reaction_coded_fatal_inf_n": 18,
+        "reaction_coded_fatal_inf_pct": 1.43,
+        "legacy_without_crs_icans_n": 30,
+        "legacy_with_crs_n": 0
+      },
+      "SOLID_AMIV_COMBO": {
+        "n_reports": 37,
+        "legacy_fatal_inf_n": 0,
+        "legacy_fatal_inf_pct": 0.0,
+        "reaction_coded_fatal_inf_n": 0,
+        "reaction_coded_fatal_inf_pct": 0.0,
+        "legacy_without_crs_icans_n": 0,
+        "legacy_with_crs_n": 0
+      },
+      "SOLID_AMIV_LAZ": {
+        "n_reports": 598,
+        "legacy_fatal_inf_n": 4,
+        "legacy_fatal_inf_pct": 0.67,
+        "reaction_coded_fatal_inf_n": 4,
+        "reaction_coded_fatal_inf_pct": 0.67,
+        "legacy_without_crs_icans_n": 3,
+        "legacy_with_crs_n": 0
+      },
+      "SOLID_AMIV_MONO": {
+        "n_reports": 2609,
+        "legacy_fatal_inf_n": 32,
+        "legacy_fatal_inf_pct": 1.23,
+        "reaction_coded_fatal_inf_n": 20,
+        "reaction_coded_fatal_inf_pct": 0.77,
+        "legacy_without_crs_icans_n": 31,
+        "legacy_with_crs_n": 0
+      },
+      "SOLID_DLL3_CD3": {
+        "n_reports": 2092,
+        "legacy_fatal_inf_n": 26,
+        "legacy_fatal_inf_pct": 1.24,
+        "reaction_coded_fatal_inf_n": 13,
+        "reaction_coded_fatal_inf_pct": 0.62,
+        "legacy_without_crs_icans_n": 10,
+        "legacy_with_crs_n": 14
+      },
+      "SOLID_GP100_CD3": {
+        "n_reports": 514,
+        "legacy_fatal_inf_n": 5,
+        "legacy_fatal_inf_pct": 0.97,
+        "reaction_coded_fatal_inf_n": 3,
+        "reaction_coded_fatal_inf_pct": 0.58,
+        "legacy_without_crs_icans_n": 3,
+        "legacy_with_crs_n": 2
+      }
+    }
+  },
+  "timing": {
+    "MM_BCMA_TCE_vs_BCMA_CART_legacy_fatal_infection": {
+      "n1_outcome": 512,
+      "n2_outcome": 390,
+      "n1_with_onset": 219,
+      "n2_with_onset": 95,
+      "n1_missing_onset": 293,
+      "n2_missing_onset": 295,
+      "completeness_1": 0.428,
+      "completeness_2": 0.244,
+      "complete_case": {
+        "n1": 219,
+        "n2": 95,
+        "evaluable": true,
+        "med1": 47.0,
+        "med2": 23.0,
+        "iqr1": [
+          9.0,
+          138.0
+        ],
+        "iqr2": [
+          7.0,
+          75.0
+        ],
+        "mwu_p": 0.006250073155430497
+      },
+      "missing_set_to_day7_vs_day180": {
+        "n1": 512,
+        "n2": 390,
+        "evaluable": true,
+        "med1": 7.0,
+        "med2": 180.0,
+        "iqr1": [
+          7.0,
+          32.0
+        ],
+        "iqr2": [
+          180.0,
+          180.0
+        ],
+        "mwu_p": 1.3854074240622124e-70
+      },
+      "missing_set_to_day180_vs_day7": {
+        "n1": 512,
+        "n2": 390,
+        "evaluable": true,
+        "med1": 180.0,
+        "med2": 7.0,
+        "iqr1": [
+          72.0,
+          180.0
+        ],
+        "iqr2": [
+          7.0,
+          7.0
+        ],
+        "mwu_p": 7.280333239881307e-89
+      },
+      "note": "One case-level event date is applied to every reaction. Day-7 versus day-180 assignment is a missing-onset bound, not an imputed clinical course."
+    },
+    "MM_BCMA_TCE_vs_BCMA_CART_legacy_fatal_infection_without_crs_icans": {
+      "n1_outcome": 348,
+      "n2_outcome": 203,
+      "n1_with_onset": 167,
+      "n2_with_onset": 40,
+      "n1_missing_onset": 181,
+      "n2_missing_onset": 163,
+      "completeness_1": 0.48,
+      "completeness_2": 0.197,
+      "complete_case": {
+        "n1": 167,
+        "n2": 40,
+        "evaluable": true,
+        "med1": 69.0,
+        "med2": 71.0,
+        "iqr1": [
+          29.0,
+          193.0
+        ],
+        "iqr2": [
+          33.0,
+          153.0
+        ],
+        "mwu_p": 0.8658034160280528
+      },
+      "missing_set_to_day7_vs_day180": {
+        "n1": 348,
+        "n2": 203,
+        "evaluable": true,
+        "med1": 7.0,
+        "med2": 180.0,
+        "iqr1": [
+          7.0,
+          60.2
+        ],
+        "iqr2": [
+          180.0,
+          180.0
+        ],
+        "mwu_p": 5.12012712570407e-46
+      },
+      "missing_set_to_day180_vs_day7": {
+        "n1": 348,
+        "n2": 203,
+        "evaluable": true,
+        "med1": 180.0,
+        "med2": 7.0,
+        "iqr1": [
+          78.2,
+          180.0
+        ],
+        "iqr2": [
+          7.0,
+          7.0
+        ],
+        "mwu_p": 5.050049223563326e-61
+      },
+      "note": "One case-level event date is applied to every reaction. Day-7 versus day-180 assignment is a missing-onset bound, not an imputed clinical course."
+    },
+    "MM_BCMA_TCE_vs_BCMA_CART_reaction_coded_fatal_infection": {
+      "n1_outcome": 389,
+      "n2_outcome": 289,
+      "n1_with_onset": 172,
+      "n2_with_onset": 55,
+      "n1_missing_onset": 217,
+      "n2_missing_onset": 234,
+      "completeness_1": 0.442,
+      "completeness_2": 0.19,
+      "complete_case": {
+        "n1": 172,
+        "n2": 55,
+        "evaluable": true,
+        "med1": 59.0,
+        "med2": 27.0,
+        "iqr1": [
+          13.5,
+          158.8
+        ],
+        "iqr2": [
+          7.0,
+          95.5
+        ],
+        "mwu_p": 0.033320107670420096
+      },
+      "missing_set_to_day7_vs_day180": {
+        "n1": 389,
+        "n2": 289,
+        "evaluable": true,
+        "med1": 7.0,
+        "med2": 180.0,
+        "iqr1": [
+          7.0,
+          44.0
+        ],
+        "iqr2": [
+          180.0,
+          180.0
+        ],
+        "mwu_p": 2.777759366336107e-56
+      },
+      "missing_set_to_day180_vs_day7": {
+        "n1": 389,
+        "n2": 289,
+        "evaluable": true,
+        "med1": 180.0,
+        "med2": 7.0,
+        "iqr1": [
+          81.0,
+          180.0
+        ],
+        "iqr2": [
+          7.0,
+          7.0
+        ],
+        "mwu_p": 1.0020995645359237e-67
+      },
+      "note": "One case-level event date is applied to every reaction. Day-7 versus day-180 assignment is a missing-onset bound, not an imputed clinical course."
+    },
+    "PAN_TCE_vs_CART_legacy_fatal_infection": {
+      "n1_outcome": 1669,
+      "n2_outcome": 1590,
+      "n1_with_onset": 549,
+      "n2_with_onset": 616,
+      "n1_missing_onset": 1120,
+      "n2_missing_onset": 974,
+      "completeness_1": 0.329,
+      "completeness_2": 0.387,
+      "complete_case": {
+        "n1": 549,
+        "n2": 616,
+        "evaluable": true,
+        "med1": 35.0,
+        "med2": 7.0,
+        "iqr1": [
+          6.0,
+          109.0
+        ],
+        "iqr2": [
+          1.0,
+          33.2
+        ],
+        "mwu_p": 1.09388236627412e-18
+      },
+      "missing_set_to_day7_vs_day180": {
+        "n1": 1669,
+        "n2": 1590,
+        "evaluable": true,
+        "med1": 7.0,
+        "med2": 180.0,
+        "iqr1": [
+          7.0,
+          7.0
+        ],
+        "iqr2": [
+          18.0,
+          180.0
+        ],
+        "mwu_p": 2.504508408638114e-146
+      },
+      "missing_set_to_day180_vs_day7": {
+        "n1": 1669,
+        "n2": 1590,
+        "evaluable": true,
+        "med1": 180.0,
+        "med2": 7.0,
+        "iqr1": [
+          115.0,
+          180.0
+        ],
+        "iqr2": [
+          7.0,
+          7.0
+        ],
+        "mwu_p": 0.0
+      },
+      "note": "One case-level event date is applied to every reaction. Day-7 versus day-180 assignment is a missing-onset bound, not an imputed clinical course."
+    },
+    "PAN_TCE_vs_CART_legacy_fatal_infection_without_crs_icans": {
+      "n1_outcome": 1092,
+      "n2_outcome": 674,
+      "n1_with_onset": 384,
+      "n2_with_onset": 188,
+      "n1_missing_onset": 708,
+      "n2_missing_onset": 486,
+      "completeness_1": 0.352,
+      "completeness_2": 0.279,
+      "complete_case": {
+        "n1": 384,
+        "n2": 188,
+        "evaluable": true,
+        "med1": 56.0,
+        "med2": 58.0,
+        "iqr1": [
+          21.8,
+          142.8
+        ],
+        "iqr2": [
+          17.8,
+          214.8
+        ],
+        "mwu_p": 0.7260469326850449
+      },
+      "missing_set_to_day7_vs_day180": {
+        "n1": 1092,
+        "n2": 674,
+        "evaluable": true,
+        "med1": 7.0,
+        "med2": 180.0,
+        "iqr1": [
+          7.0,
+          27.2
+        ],
+        "iqr2": [
+          180.0,
+          180.0
+        ],
+        "mwu_p": 5.87463475579333e-168
+      },
+      "missing_set_to_day180_vs_day7": {
+        "n1": 1092,
+        "n2": 674,
+        "evaluable": true,
+        "med1": 180.0,
+        "med2": 7.0,
+        "iqr1": [
+          120.0,
+          180.0
+        ],
+        "iqr2": [
+          7.0,
+          7.0
+        ],
+        "mwu_p": 9.094304404928985e-162
+      },
+      "note": "One case-level event date is applied to every reaction. Day-7 versus day-180 assignment is a missing-onset bound, not an imputed clinical course."
+    }
+  },
+  "contrasts": {
+    "MM_BCMA_TCE_vs_GPRC5D__FATAL_INF": {
+      "crude": {
+        "a": 512,
+        "n_exp": 5619,
+        "rate_exp_pct": 9.11,
+        "c": 60,
+        "n_comp": 2000,
+        "rate_comp_pct": 3.0,
+        "ror": 3.2416,
+        "ci_lo": 2.4683,
+        "ci_hi": 4.257,
+        "log_ror": 1.17606,
+        "se": 0.13904,
+        "p_raw": 2.705351651905589e-17
+      },
+      "baseline_logit": {
+        "aOR": 2.231,
+        "ci_lo": 1.686,
+        "ci_hi": 2.953,
+        "p_value": 2.0199213938016885e-08,
+        "n": 7619,
+        "events": 572,
+        "n_covariates": 8
+      },
+      "comedication_logit": {
+        "aOR": 2.217,
+        "ci_lo": 1.674,
+        "ci_hi": 2.937,
+        "p_value": 2.833029561995524e-08,
+        "n": 7619,
+        "events": 572,
+        "n_covariates": 12
+      },
+      "mantel_haenszel_country_year_reporter": {
+        "evaluable": true,
+        "n_shared_strata": 104,
+        "n_exp_in_shared_strata": 4944,
+        "n_comp_in_shared_strata": 1986,
+        "events_exp": 400,
+        "events_comp": 59,
+        "mh_or": 2.34,
+        "ci_lo": 1.729,
+        "ci_hi": 3.167,
+        "p_value": 3.6931905076225814e-08
+      },
+      "mantel_haenszel_indication_confirmed": {
+        "evaluable": true,
+        "n_shared_strata": 92,
+        "n_exp_in_shared_strata": 3252,
+        "n_comp_in_shared_strata": 1125,
+        "events_exp": 315,
+        "events_comp": 51,
+        "mh_or": 1.934,
+        "ci_lo": 1.389,
+        "ci_hi": 2.692,
+        "p_value": 9.3079050285588e-05
+      },
+      "baseline_logit_indication_confirmed": {
+        "aOR": 1.885,
+        "ci_lo": 1.39,
+        "ci_hi": 2.558,
+        "p_value": 4.605992372495845e-05,
+        "n": 4942,
+        "events": 457,
+        "n_covariates": 8
+      }
+    },
+    "MM_BCMA_TCE_vs_GPRC5D__RX_FATAL_INF": {
+      "crude": {
+        "a": 389,
+        "n_exp": 5619,
+        "rate_exp_pct": 6.92,
+        "c": 33,
+        "n_comp": 2000,
+        "rate_comp_pct": 1.65,
+        "ror": 4.4334,
+        "ci_lo": 3.0958,
+        "ci_hi": 6.349,
+        "log_ror": 1.48917,
+        "se": 0.18323,
+        "p_raw": 4.3889896184953457e-16
+      },
+      "baseline_logit": {
+        "aOR": 3.006,
+        "ci_lo": 2.083,
+        "ci_hi": 4.338,
+        "p_value": 4.043143560673762e-09,
+        "n": 7619,
+        "events": 422,
+        "n_covariates": 8
+      },
+      "comedication_logit": {
+        "aOR": 2.99,
+        "ci_lo": 2.07,
+        "ci_hi": 4.319,
+        "p_value": 5.22206565315814e-09,
+        "n": 7619,
+        "events": 422,
+        "n_covariates": 12
+      },
+      "mantel_haenszel_country_year_reporter": {
+        "evaluable": true,
+        "n_shared_strata": 104,
+        "n_exp_in_shared_strata": 4944,
+        "n_comp_in_shared_strata": 1986,
+        "events_exp": 311,
+        "events_comp": 33,
+        "mh_or": 3.069,
+        "ci_lo": 2.094,
+        "ci_hi": 4.497,
+        "p_value": 8.775901017817644e-09
+      },
+      "mantel_haenszel_indication_confirmed": {
+        "evaluable": true,
+        "n_shared_strata": 92,
+        "n_exp_in_shared_strata": 3252,
+        "n_comp_in_shared_strata": 1125,
+        "events_exp": 244,
+        "events_comp": 28,
+        "mh_or": 2.605,
+        "ci_lo": 1.714,
+        "ci_hi": 3.959,
+        "p_value": 7.407261612034159e-06
+      },
+      "baseline_logit_indication_confirmed": {
+        "aOR": 2.556,
+        "ci_lo": 1.712,
+        "ci_hi": 3.817,
+        "p_value": 4.46401565637923e-06,
+        "n": 4942,
+        "events": 335,
+        "n_covariates": 8
+      }
+    },
+    "MM_BCMA_TCE_vs_BCMA_CART__FATAL_INF": {
+      "crude": {
+        "a": 512,
+        "n_exp": 5619,
+        "rate_exp_pct": 9.11,
+        "c": 390,
+        "n_comp": 7328,
+        "rate_comp_pct": 5.32,
+        "ror": 1.7835,
+        "ci_lo": 1.5558,
+        "ci_hi": 2.0446,
+        "log_ror": 0.57858,
+        "se": 0.06969,
+        "p_raw": 1.0256357310408764e-16
+      },
+      "baseline_logit": {
+        "aOR": 0.904,
+        "ci_lo": 0.771,
+        "ci_hi": 1.06,
+        "p_value": 0.213197061839404,
+        "n": 12947,
+        "events": 902,
+        "n_covariates": 8
+      },
+      "comedication_logit": {
+        "aOR": 0.894,
+        "ci_lo": 0.759,
+        "ci_hi": 1.054,
+        "p_value": 0.18323275743363365,
+        "n": 12947,
+        "events": 902,
+        "n_covariates": 12
+      },
+      "mantel_haenszel_country_year_reporter": {
+        "evaluable": true,
+        "n_shared_strata": 83,
+        "n_exp_in_shared_strata": 4875,
+        "n_comp_in_shared_strata": 7284,
+        "events_exp": 406,
+        "events_comp": 388,
+        "mh_or": 0.767,
+        "ci_lo": 0.644,
+        "ci_hi": 0.914,
+        "p_value": 0.002995987870487236
+      },
+      "mantel_haenszel_indication_confirmed": {
+        "evaluable": true,
+        "n_shared_strata": 73,
+        "n_exp_in_shared_strata": 3234,
+        "n_comp_in_shared_strata": 2746,
+        "events_exp": 316,
+        "events_comp": 322,
+        "mh_or": 0.658,
+        "ci_lo": 0.54,
+        "ci_hi": 0.801,
+        "p_value": 3.099033312529621e-05
+      },
+      "baseline_logit_indication_confirmed": {
+        "aOR": 0.804,
+        "ci_lo": 0.676,
+        "ci_hi": 0.958,
+        "p_value": 0.01438558548034266,
+        "n": 6626,
+        "events": 733,
+        "n_covariates": 8
+      }
+    },
+    "MM_BCMA_TCE_vs_BCMA_CART__RX_FATAL_INF": {
+      "crude": {
+        "a": 389,
+        "n_exp": 5619,
+        "rate_exp_pct": 6.92,
+        "c": 289,
+        "n_comp": 7328,
+        "rate_comp_pct": 3.94,
+        "ror": 1.8116,
+        "ci_lo": 1.5494,
+        "ci_hi": 2.1182,
+        "log_ror": 0.59421,
+        "se": 0.07978,
+        "p_raw": 9.442768425421861e-14
+      },
+      "baseline_logit": {
+        "aOR": 0.927,
+        "ci_lo": 0.774,
+        "ci_hi": 1.11,
+        "p_value": 0.4093383635721487,
+        "n": 12947,
+        "events": 678,
+        "n_covariates": 8
+      },
+      "comedication_logit": {
+        "aOR": 0.89,
+        "ci_lo": 0.739,
+        "ci_hi": 1.073,
+        "p_value": 0.2209004461234878,
+        "n": 12947,
+        "events": 678,
+        "n_covariates": 12
+      },
+      "mantel_haenszel_country_year_reporter": {
+        "evaluable": true,
+        "n_shared_strata": 83,
+        "n_exp_in_shared_strata": 4875,
+        "n_comp_in_shared_strata": 7284,
+        "events_exp": 315,
+        "events_comp": 288,
+        "mh_or": 0.808,
+        "ci_lo": 0.662,
+        "ci_hi": 0.986,
+        "p_value": 0.03539454861305954
+      },
+      "mantel_haenszel_indication_confirmed": {
+        "evaluable": true,
+        "n_shared_strata": 73,
+        "n_exp_in_shared_strata": 3234,
+        "n_comp_in_shared_strata": 2746,
+        "events_exp": 244,
+        "events_comp": 248,
+        "mh_or": 0.674,
+        "ci_lo": 0.539,
+        "ci_hi": 0.842,
+        "p_value": 0.0005238530939806259
+      },
+      "baseline_logit_indication_confirmed": {
+        "aOR": 0.825,
+        "ci_lo": 0.678,
+        "ci_hi": 1.005,
+        "p_value": 0.05611990068279149,
+        "n": 6626,
+        "events": 556,
+        "n_covariates": 8
+      }
+    },
+    "MM_BCMA_TCE_vs_BCMA_CART__FATAL_INF_NO_CRS_ICANS": {
+      "crude": {
+        "a": 348,
+        "n_exp": 3899,
+        "rate_exp_pct": 8.93,
+        "c": 203,
+        "n_comp": 5235,
+        "rate_comp_pct": 3.88,
+        "ror": 2.4293,
+        "ci_lo": 2.0324,
+        "ci_hi": 2.9035,
+        "log_ror": 0.88758,
+        "se": 0.09099,
+        "p_raw": 1.7688334265068814e-22
+      },
+      "baseline_logit": {
+        "aOR": 1.04,
+        "ci_lo": 0.84,
+        "ci_hi": 1.288,
+        "p_value": 0.7166942267246288,
+        "n": 9134,
+        "events": 551,
+        "n_covariates": 8
+      },
+      "comedication_logit": {
+        "aOR": 0.999,
+        "ci_lo": 0.8,
+        "ci_hi": 1.247,
+        "p_value": 0.9915077524301432,
+        "n": 9134,
+        "events": 551,
+        "n_covariates": 12
+      },
+      "mantel_haenszel_country_year_reporter": {
+        "evaluable": true,
+        "n_shared_strata": 73,
+        "n_exp_in_shared_strata": 3246,
+        "n_comp_in_shared_strata": 5207,
+        "events_exp": 272,
+        "events_comp": 200,
+        "mh_or": 0.997,
+        "ci_lo": 0.789,
+        "ci_hi": 1.259,
+        "p_value": 0.9775684745126654
+      },
+      "mantel_haenszel_indication_confirmed": {
+        "evaluable": true,
+        "n_shared_strata": 65,
+        "n_exp_in_shared_strata": 2091,
+        "n_comp_in_shared_strata": 1394,
+        "events_exp": 214,
+        "events_comp": 159,
+        "mh_or": 0.826,
+        "ci_lo": 0.632,
+        "ci_hi": 1.08,
+        "p_value": 0.16322479371037313
+      },
+      "baseline_logit_indication_confirmed": {
+        "aOR": 0.909,
+        "ci_lo": 0.716,
+        "ci_hi": 1.154,
+        "p_value": 0.4350124549980908,
+        "n": 4015,
+        "events": 440,
+        "n_covariates": 8
+      }
+    },
+    "BNHL_CD20_vs_CD19_CART__FATAL_INF": {
+      "crude": {
+        "a": 562,
+        "n_exp": 5765,
+        "rate_exp_pct": 9.75,
+        "c": 1005,
+        "n_comp": 13619,
+        "rate_comp_pct": 7.38,
+        "ror": 1.3557,
+        "ci_lo": 1.2167,
+        "ci_hi": 1.5106,
+        "log_ror": 0.30433,
+        "se": 0.05519,
+        "p_raw": 3.5014796451068305e-08
+      },
+      "baseline_logit": {
+        "aOR": 1.024,
+        "ci_lo": 0.905,
+        "ci_hi": 1.159,
+        "p_value": 0.7026433595524555,
+        "n": 19384,
+        "events": 1567,
+        "n_covariates": 8
+      },
+      "comedication_logit": {
+        "aOR": 1.02,
+        "ci_lo": 0.893,
+        "ci_hi": 1.165,
+        "p_value": 0.7691005924817146,
+        "n": 19384,
+        "events": 1567,
+        "n_covariates": 12
+      },
+      "mantel_haenszel_country_year_reporter": {
+        "evaluable": true,
+        "n_shared_strata": 186,
+        "n_exp_in_shared_strata": 5182,
+        "n_comp_in_shared_strata": 12472,
+        "events_exp": 491,
+        "events_comp": 903,
+        "mh_or": 1.042,
+        "ci_lo": 0.911,
+        "ci_hi": 1.191,
+        "p_value": 0.5465498554369137
+      },
+      "mantel_haenszel_indication_confirmed": {
+        "evaluable": true,
+        "n_shared_strata": 171,
+        "n_exp_in_shared_strata": 4566,
+        "n_comp_in_shared_strata": 9068,
+        "events_exp": 444,
+        "events_comp": 745,
+        "mh_or": 1.021,
+        "ci_lo": 0.884,
+        "ci_hi": 1.18,
+        "p_value": 0.774170437297897
+      },
+      "baseline_logit_indication_confirmed": {
+        "aOR": 0.996,
+        "ci_lo": 0.871,
+        "ci_hi": 1.139,
+        "p_value": 0.9567392609491406,
+        "n": 15003,
+        "events": 1327,
+        "n_covariates": 8
+      }
+    },
+    "BNHL_CD20_vs_CD19_CART__RX_FATAL_INF": {
+      "crude": {
+        "a": 384,
+        "n_exp": 5765,
+        "rate_exp_pct": 6.66,
+        "c": 624,
+        "n_comp": 13619,
+        "rate_comp_pct": 4.58,
+        "ror": 1.4861,
+        "ci_lo": 1.3036,
+        "ci_hi": 1.6942,
+        "log_ror": 0.39618,
+        "se": 0.06685,
+        "p_raw": 3.103198407419736e-09
+      },
+      "baseline_logit": {
+        "aOR": 1.03,
+        "ci_lo": 0.889,
+        "ci_hi": 1.195,
+        "p_value": 0.6913278840098203,
+        "n": 19384,
+        "events": 1008,
+        "n_covariates": 8
+      },
+      "comedication_logit": {
+        "aOR": 1.005,
+        "ci_lo": 0.857,
+        "ci_hi": 1.179,
+        "p_value": 0.9476861593621642,
+        "n": 19384,
+        "events": 1008,
+        "n_covariates": 12
+      },
+      "mantel_haenszel_country_year_reporter": {
+        "evaluable": true,
+        "n_shared_strata": 186,
+        "n_exp_in_shared_strata": 5182,
+        "n_comp_in_shared_strata": 12472,
+        "events_exp": 339,
+        "events_comp": 565,
+        "mh_or": 1.078,
+        "ci_lo": 0.921,
+        "ci_hi": 1.261,
+        "p_value": 0.35171825632854914
+      },
+      "mantel_haenszel_indication_confirmed": {
+        "evaluable": true,
+        "n_shared_strata": 171,
+        "n_exp_in_shared_strata": 4566,
+        "n_comp_in_shared_strata": 9068,
+        "events_exp": 308,
+        "events_comp": 472,
+        "mh_or": 1.062,
+        "ci_lo": 0.897,
+        "ci_hi": 1.258,
+        "p_value": 0.4827038624902107
+      },
+      "baseline_logit_indication_confirmed": {
+        "aOR": 1.017,
+        "ci_lo": 0.867,
+        "ci_hi": 1.192,
+        "p_value": 0.8376766469613992,
+        "n": 15003,
+        "events": 870,
+        "n_covariates": 8
+      }
+    },
+    "SOLID_CD3_vs_AMIV__FATAL_INF": {
+      "crude": {
+        "a": 31,
+        "n_exp": 2606,
+        "rate_exp_pct": 1.19,
+        "c": 32,
+        "n_comp": 2609,
+        "rate_comp_pct": 1.23,
+        "ror": 0.9695,
+        "ci_lo": 0.5898,
+        "ci_hi": 1.5936,
+        "log_ror": -0.03097,
+        "se": 0.25354,
+        "p_raw": 0.9027742121233225
+      },
+      "baseline_logit": {
+        "aOR": 1.025,
+        "ci_lo": 0.571,
+        "ci_hi": 1.839,
+        "p_value": 0.934102845956003,
+        "n": 5215,
+        "events": 63,
+        "n_covariates": 8
+      },
+      "comedication_logit": {
+        "aOR": 1.024,
+        "ci_lo": 0.57,
+        "ci_hi": 1.839,
+        "p_value": 0.9364590661675748,
+        "n": 5215,
+        "events": 63,
+        "n_covariates": 9
+      },
+      "mantel_haenszel_country_year_reporter": {
+        "evaluable": true,
+        "n_shared_strata": 71,
+        "n_exp_in_shared_strata": 2503,
+        "n_comp_in_shared_strata": 2085,
+        "events_exp": 30,
+        "events_comp": 15,
+        "mh_or": 1.818,
+        "ci_lo": 0.901,
+        "ci_hi": 3.668,
+        "p_value": 0.09506695924324661
+      },
+      "mantel_haenszel_indication_confirmed": {
+        "evaluable": true,
+        "n_shared_strata": 57,
+        "n_exp_in_shared_strata": 1694,
+        "n_comp_in_shared_strata": 781,
+        "events_exp": 26,
+        "events_comp": 12,
+        "mh_or": 1.288,
+        "ci_lo": 0.562,
+        "ci_hi": 2.952,
+        "p_value": 0.5497486566989627
+      },
+      "baseline_logit_indication_confirmed": {
+        "aOR": 0.88,
+        "ci_lo": 0.453,
+        "ci_hi": 1.712,
+        "p_value": 0.707049141011841,
+        "n": 2963,
+        "events": 52,
+        "n_covariates": 8
+      }
+    },
+    "SOLID_CD3_vs_AMIV__CRS": {
+      "crude": {
+        "a": 1139,
+        "n_exp": 2606,
+        "rate_exp_pct": 43.71,
+        "c": 10,
+        "n_comp": 2609,
+        "rate_comp_pct": 0.38,
+        "ror": 201.7901,
+        "ci_lo": 107.9238,
+        "ci_hi": 377.2965,
+        "log_ror": 5.30723,
+        "se": 0.31929,
+        "p_raw": 4.820763529467922e-62
+      },
+      "baseline_logit": {
+        "aOR": 176.073,
+        "ci_lo": 93.869,
+        "ci_hi": 330.266,
+        "p_value": 2.0755661291023955e-58,
+        "n": 5215,
+        "events": 1149,
+        "n_covariates": 8
+      },
+      "comedication_logit": {
+        "aOR": 177.248,
+        "ci_lo": 94.463,
+        "ci_hi": 332.584,
+        "p_value": 1.707964892540908e-58,
+        "n": 5215,
+        "events": 1149,
+        "n_covariates": 10
+      },
+      "mantel_haenszel_country_year_reporter": {
+        "evaluable": true,
+        "n_shared_strata": 71,
+        "n_exp_in_shared_strata": 2503,
+        "n_comp_in_shared_strata": 2085,
+        "events_exp": 1111,
+        "events_comp": 7,
+        "mh_or": 174.904,
+        "ci_lo": 78.718,
+        "ci_hi": 388.621,
+        "p_value": 7.805120818431114e-37
+      },
+      "mantel_haenszel_indication_confirmed": {
+        "evaluable": true,
+        "n_shared_strata": 57,
+        "n_exp_in_shared_strata": 1694,
+        "n_comp_in_shared_strata": 781,
+        "events_exp": 801,
+        "events_comp": 3,
+        "mh_or": 179.727,
+        "ci_lo": 55.156,
+        "ci_hi": 585.644,
+        "p_value": 7.070283378454601e-18
+      },
+      "baseline_logit_indication_confirmed": {
+        "aOR": 244.03,
+        "ci_lo": 90.443,
+        "ci_hi": 658.436,
+        "p_value": 1.8820638848503314e-27,
+        "n": 2963,
+        "events": 831,
+        "n_covariates": 8
+      }
+    },
+    "PAN_CART_vs_TCE__SPM_HEM": {
+      "crude": {
+        "a": 854,
+        "n_exp": 22904,
+        "rate_exp_pct": 3.73,
+        "c": 148,
+        "n_comp": 24062,
+        "rate_comp_pct": 0.62,
+        "ror": 6.2581,
+        "ci_lo": 5.2509,
+        "ci_hi": 7.4584,
+        "log_ror": 1.83387,
+        "se": 0.08953,
+        "p_raw": 2.9755315470316283e-93
+      },
+      "baseline_logit": {
+        "aOR": 7.129,
+        "ci_lo": 5.944,
+        "ci_hi": 8.55,
+        "p_value": 1.6053789550929894e-99,
+        "n": 46966,
+        "events": 1002,
+        "n_covariates": 8
+      },
+      "comedication_logit": {
+        "aOR": 5.837,
+        "ci_lo": 4.84,
+        "ci_hi": 7.039,
+        "p_value": 3.549910313681536e-76,
+        "n": 46966,
+        "events": 1002,
+        "n_covariates": 12
+      },
+      "mantel_haenszel_country_year_reporter": {
+        "evaluable": true,
+        "n_shared_strata": 276,
+        "n_exp_in_shared_strata": 22759,
+        "n_comp_in_shared_strata": 22161,
+        "events_exp": 852,
+        "events_comp": 142,
+        "mh_or": 6.963,
+        "ci_lo": 5.741,
+        "ci_hi": 8.443,
+        "p_value": 1.3687459769879798e-86
+      },
+      "mantel_haenszel_indication_confirmed": {
+        "evaluable": true,
+        "n_shared_strata": 250,
+        "n_exp_in_shared_strata": 14506,
+        "n_comp_in_shared_strata": 16088,
+        "events_exp": 768,
+        "events_comp": 119,
+        "mh_or": 7.813,
+        "ci_lo": 6.31,
+        "ci_hi": 9.674,
+        "p_value": 2.3412963082003226e-79
+      },
+      "baseline_logit_indication_confirmed": {
+        "aOR": 7.607,
+        "ci_lo": 6.244,
+        "ci_hi": 9.267,
+        "p_value": 3.2513217280017507e-90,
+        "n": 32180,
+        "events": 896,
+        "n_covariates": 8
+      }
+    },
+    "CILTA_vs_IDE__DELAYED_NEURO": {
+      "crude": {
+        "a": 830,
+        "n_exp": 6312,
+        "rate_exp_pct": 13.15,
+        "c": 28,
+        "n_comp": 1016,
+        "rate_comp_pct": 2.76,
+        "ror": 5.3424,
+        "ci_lo": 3.6438,
+        "ci_hi": 7.8328,
+        "log_ror": 1.67568,
+        "se": 0.19523,
+        "p_raw": 9.225176913601112e-18
+      },
+      "baseline_logit": {
+        "aOR": 6.815,
+        "ci_lo": 4.577,
+        "ci_hi": 10.15,
+        "p_value": 3.525668524343251e-21,
+        "n": 7328,
+        "events": 858,
+        "n_covariates": 8
+      },
+      "comedication_logit": {
+        "aOR": 6.678,
+        "ci_lo": 4.477,
+        "ci_hi": 9.96,
+        "p_value": 1.2967196413449867e-20,
+        "n": 7328,
+        "events": 858,
+        "n_covariates": 12
+      },
+      "mantel_haenszel_country_year_reporter": {
+        "evaluable": true,
+        "n_shared_strata": 29,
+        "n_exp_in_shared_strata": 6137,
+        "n_comp_in_shared_strata": 871,
+        "events_exp": 797,
+        "events_comp": 26,
+        "mh_or": 5.327,
+        "ci_lo": 3.493,
+        "ci_hi": 8.125,
+        "p_value": 7.94408431003314e-15
+      },
+      "mantel_haenszel_indication_confirmed": {
+        "evaluable": true,
+        "n_shared_strata": 25,
+        "n_exp_in_shared_strata": 1819,
+        "n_comp_in_shared_strata": 731,
+        "events_exp": 388,
+        "events_comp": 19,
+        "mh_or": 6.421,
+        "ci_lo": 3.905,
+        "ci_hi": 10.559,
+        "p_value": 2.3373411150456e-13
+      },
+      "baseline_logit_indication_confirmed": {
+        "aOR": 7.732,
+        "ci_lo": 4.915,
+        "ci_hi": 12.163,
+        "p_value": 8.890428381500543e-19,
+        "n": 2827,
+        "events": 437,
+        "n_covariates": 8
+      }
+    }
+  },
+  "reporting_regime_breakdown": {
+    "MM_BCMA_CD3": {
+      "n_total": 5619,
+      "us_pct": 43.58,
+      "hcp_pct": 90.57,
+      "regimes": {
+        "US_HCP": {
+          "n": 2053,
+          "share_of_axis_pct": 36.54,
+          "legacy_fatal_inf_n": 97,
+          "legacy_fatal_inf_pct": 4.72,
+          "rx_fatal_inf_n": 74,
+          "rx_fatal_inf_pct": 3.6
+        },
+        "US_NonHCP": {
+          "n": 396,
+          "share_of_axis_pct": 7.05,
+          "legacy_fatal_inf_n": 7,
+          "legacy_fatal_inf_pct": 1.77,
+          "rx_fatal_inf_n": 6,
+          "rx_fatal_inf_pct": 1.52
+        },
+        "NonUS_HCP": {
+          "n": 3036,
+          "share_of_axis_pct": 54.03,
+          "legacy_fatal_inf_n": 399,
+          "legacy_fatal_inf_pct": 13.14,
+          "rx_fatal_inf_n": 305,
+          "rx_fatal_inf_pct": 10.05
+        },
+        "NonUS_NonHCP": {
+          "n": 134,
+          "share_of_axis_pct": 2.38,
+          "legacy_fatal_inf_n": 9,
+          "legacy_fatal_inf_pct": 6.72,
+          "rx_fatal_inf_n": 4,
+          "rx_fatal_inf_pct": 2.99
+        }
+      }
+    },
+    "MM_GPRC5D_CD3": {
+      "n_total": 2000,
+      "us_pct": 64.95,
+      "hcp_pct": 79.9,
+      "regimes": {
+        "US_HCP": {
+          "n": 999,
+          "share_of_axis_pct": 49.95,
+          "legacy_fatal_inf_n": 21,
+          "legacy_fatal_inf_pct": 2.1,
+          "rx_fatal_inf_n": 12,
+          "rx_fatal_inf_pct": 1.2
+        },
+        "US_NonHCP": {
+          "n": 300,
+          "share_of_axis_pct": 15.0,
+          "legacy_fatal_inf_n": 3,
+          "legacy_fatal_inf_pct": 1.0,
+          "rx_fatal_inf_n": 1,
+          "rx_fatal_inf_pct": 0.33
+        },
+        "NonUS_HCP": {
+          "n": 599,
+          "share_of_axis_pct": 29.95,
+          "legacy_fatal_inf_n": 33,
+          "legacy_fatal_inf_pct": 5.51,
+          "rx_fatal_inf_n": 20,
+          "rx_fatal_inf_pct": 3.34
+        },
+        "NonUS_NonHCP": {
+          "n": 102,
+          "share_of_axis_pct": 5.1,
+          "legacy_fatal_inf_n": 3,
+          "legacy_fatal_inf_pct": 2.94,
+          "rx_fatal_inf_n": 0,
+          "rx_fatal_inf_pct": 0.0
+        }
+      }
+    },
+    "MM_BCMA_CART": {
+      "n_total": 7328,
+      "us_pct": 88.74,
+      "hcp_pct": 57.22,
+      "regimes": {
+        "US_HCP": {
+          "n": 3397,
+          "share_of_axis_pct": 46.36,
+          "legacy_fatal_inf_n": 288,
+          "legacy_fatal_inf_pct": 8.48,
+          "rx_fatal_inf_n": 224,
+          "rx_fatal_inf_pct": 6.59
+        },
+        "US_NonHCP": {
+          "n": 3106,
+          "share_of_axis_pct": 42.39,
+          "legacy_fatal_inf_n": 20,
+          "legacy_fatal_inf_pct": 0.64,
+          "rx_fatal_inf_n": 8,
+          "rx_fatal_inf_pct": 0.26
+        },
+        "NonUS_HCP": {
+          "n": 796,
+          "share_of_axis_pct": 10.86,
+          "legacy_fatal_inf_n": 78,
+          "legacy_fatal_inf_pct": 9.8,
+          "rx_fatal_inf_n": 53,
+          "rx_fatal_inf_pct": 6.66
+        },
+        "NonUS_NonHCP": {
+          "n": 29,
+          "share_of_axis_pct": 0.4,
+          "legacy_fatal_inf_n": 4,
+          "legacy_fatal_inf_pct": 13.79,
+          "rx_fatal_inf_n": 4,
+          "rx_fatal_inf_pct": 13.79
+        }
+      }
+    },
+    "BNHL_CD20_CD3": {
+      "n_total": 5765,
+      "us_pct": 17.69,
+      "hcp_pct": 90.93,
+      "regimes": {
+        "US_HCP": {
+          "n": 869,
+          "share_of_axis_pct": 15.07,
+          "legacy_fatal_inf_n": 62,
+          "legacy_fatal_inf_pct": 7.13,
+          "rx_fatal_inf_n": 48,
+          "rx_fatal_inf_pct": 5.52
+        },
+        "US_NonHCP": {
+          "n": 151,
+          "share_of_axis_pct": 2.62,
+          "legacy_fatal_inf_n": 1,
+          "legacy_fatal_inf_pct": 0.66,
+          "rx_fatal_inf_n": 0,
+          "rx_fatal_inf_pct": 0.0
+        },
+        "NonUS_HCP": {
+          "n": 4373,
+          "share_of_axis_pct": 75.85,
+          "legacy_fatal_inf_n": 471,
+          "legacy_fatal_inf_pct": 10.77,
+          "rx_fatal_inf_n": 320,
+          "rx_fatal_inf_pct": 7.32
+        },
+        "NonUS_NonHCP": {
+          "n": 372,
+          "share_of_axis_pct": 6.45,
+          "legacy_fatal_inf_n": 28,
+          "legacy_fatal_inf_pct": 7.53,
+          "rx_fatal_inf_n": 16,
+          "rx_fatal_inf_pct": 4.3
+        }
+      }
+    },
+    "BNHL_CD19_CART": {
+      "n_total": 9743,
+      "us_pct": 59.37,
+      "hcp_pct": 89.43,
+      "regimes": {
+        "US_HCP": {
+          "n": 5044,
+          "share_of_axis_pct": 51.77,
+          "legacy_fatal_inf_n": 242,
+          "legacy_fatal_inf_pct": 4.8,
+          "rx_fatal_inf_n": 132,
+          "rx_fatal_inf_pct": 2.62
+        },
+        "US_NonHCP": {
+          "n": 740,
+          "share_of_axis_pct": 7.6,
+          "legacy_fatal_inf_n": 24,
+          "legacy_fatal_inf_pct": 3.24,
+          "rx_fatal_inf_n": 5,
+          "rx_fatal_inf_pct": 0.68
+        },
+        "NonUS_HCP": {
+          "n": 3669,
+          "share_of_axis_pct": 37.66,
+          "legacy_fatal_inf_n": 364,
+          "legacy_fatal_inf_pct": 9.92,
+          "rx_fatal_inf_n": 266,
+          "rx_fatal_inf_pct": 7.25
+        },
+        "NonUS_NonHCP": {
+          "n": 290,
+          "share_of_axis_pct": 2.98,
+          "legacy_fatal_inf_n": 12,
+          "legacy_fatal_inf_pct": 4.14,
+          "rx_fatal_inf_n": 7,
+          "rx_fatal_inf_pct": 2.41
+        }
+      }
+    },
+    "BNHL_ALL_CD19_CART": {
+      "n_total": 5833,
+      "us_pct": 58.49,
+      "hcp_pct": 89.06,
+      "regimes": {
+        "US_HCP": {
+          "n": 2869,
+          "share_of_axis_pct": 49.19,
+          "legacy_fatal_inf_n": 225,
+          "legacy_fatal_inf_pct": 7.84,
+          "rx_fatal_inf_n": 90,
+          "rx_fatal_inf_pct": 3.14
+        },
+        "US_NonHCP": {
+          "n": 543,
+          "share_of_axis_pct": 9.31,
+          "legacy_fatal_inf_n": 28,
+          "legacy_fatal_inf_pct": 5.16,
+          "rx_fatal_inf_n": 7,
+          "rx_fatal_inf_pct": 1.29
+        },
+        "NonUS_HCP": {
+          "n": 2326,
+          "share_of_axis_pct": 39.88,
+          "legacy_fatal_inf_n": 298,
+          "legacy_fatal_inf_pct": 12.81,
+          "rx_fatal_inf_n": 182,
+          "rx_fatal_inf_pct": 7.82
+        },
+        "NonUS_NonHCP": {
+          "n": 95,
+          "share_of_axis_pct": 1.63,
+          "legacy_fatal_inf_n": 7,
+          "legacy_fatal_inf_pct": 7.37,
+          "rx_fatal_inf_n": 5,
+          "rx_fatal_inf_pct": 5.26
+        }
+      }
+    },
+    "BALL_CD19_CD3": {
+      "n_total": 8072,
+      "us_pct": 48.58,
+      "hcp_pct": 92.53,
+      "regimes": {
+        "US_HCP": {
+          "n": 3528,
+          "share_of_axis_pct": 43.71,
+          "legacy_fatal_inf_n": 145,
+          "legacy_fatal_inf_pct": 4.11,
+          "rx_fatal_inf_n": 90,
+          "rx_fatal_inf_pct": 2.55
+        },
+        "US_NonHCP": {
+          "n": 393,
+          "share_of_axis_pct": 4.87,
+          "legacy_fatal_inf_n": 6,
+          "legacy_fatal_inf_pct": 1.53,
+          "rx_fatal_inf_n": 2,
+          "rx_fatal_inf_pct": 0.51
+        },
+        "NonUS_HCP": {
+          "n": 3941,
+          "share_of_axis_pct": 48.82,
+          "legacy_fatal_inf_n": 342,
+          "legacy_fatal_inf_pct": 8.68,
+          "rx_fatal_inf_n": 198,
+          "rx_fatal_inf_pct": 5.02
+        },
+        "NonUS_NonHCP": {
+          "n": 210,
+          "share_of_axis_pct": 2.6,
+          "legacy_fatal_inf_n": 11,
+          "legacy_fatal_inf_pct": 5.24,
+          "rx_fatal_inf_n": 6,
+          "rx_fatal_inf_pct": 2.86
+        }
+      }
+    },
+    "SOLID_DLL3_CD3": {
+      "n_total": 2092,
+      "us_pct": 48.23,
+      "hcp_pct": 88.29,
+      "regimes": {
+        "US_HCP": {
+          "n": 816,
+          "share_of_axis_pct": 39.01,
+          "legacy_fatal_inf_n": 7,
+          "legacy_fatal_inf_pct": 0.86,
+          "rx_fatal_inf_n": 1,
+          "rx_fatal_inf_pct": 0.12
+        },
+        "US_NonHCP": {
+          "n": 193,
+          "share_of_axis_pct": 9.23,
+          "legacy_fatal_inf_n": 0,
+          "legacy_fatal_inf_pct": 0.0,
+          "rx_fatal_inf_n": 0,
+          "rx_fatal_inf_pct": 0.0
+        },
+        "NonUS_HCP": {
+          "n": 1031,
+          "share_of_axis_pct": 49.28,
+          "legacy_fatal_inf_n": 18,
+          "legacy_fatal_inf_pct": 1.75,
+          "rx_fatal_inf_n": 11,
+          "rx_fatal_inf_pct": 1.07
+        },
+        "NonUS_NonHCP": {
+          "n": 52,
+          "share_of_axis_pct": 2.49,
+          "legacy_fatal_inf_n": 1,
+          "legacy_fatal_inf_pct": 1.92,
+          "rx_fatal_inf_n": 1,
+          "rx_fatal_inf_pct": 1.92
+        }
+      }
+    },
+    "SOLID_GP100_CD3": {
+      "n_total": 514,
+      "us_pct": 64.4,
+      "hcp_pct": 72.37,
+      "regimes": {
+        "US_HCP": {
+          "n": 205,
+          "share_of_axis_pct": 39.88,
+          "legacy_fatal_inf_n": 1,
+          "legacy_fatal_inf_pct": 0.49,
+          "rx_fatal_inf_n": 0,
+          "rx_fatal_inf_pct": 0.0
+        },
+        "US_NonHCP": {
+          "n": 126,
+          "share_of_axis_pct": 24.51,
+          "legacy_fatal_inf_n": 0,
+          "legacy_fatal_inf_pct": 0.0,
+          "rx_fatal_inf_n": 0,
+          "rx_fatal_inf_pct": 0.0
+        },
+        "NonUS_HCP": {
+          "n": 167,
+          "share_of_axis_pct": 32.49,
+          "legacy_fatal_inf_n": 4,
+          "legacy_fatal_inf_pct": 2.4,
+          "rx_fatal_inf_n": 3,
+          "rx_fatal_inf_pct": 1.8
+        },
+        "NonUS_NonHCP": {
+          "n": 16,
+          "share_of_axis_pct": 3.11,
+          "legacy_fatal_inf_n": 0,
+          "legacy_fatal_inf_pct": 0.0,
+          "rx_fatal_inf_n": 0,
+          "rx_fatal_inf_pct": 0.0
+        }
+      }
+    },
+    "SOLID_AMIV_MONO": {
+      "n_total": 2609,
+      "us_pct": 56.69,
+      "hcp_pct": 88.73,
+      "regimes": {
+        "US_HCP": {
+          "n": 1312,
+          "share_of_axis_pct": 50.29,
+          "legacy_fatal_inf_n": 5,
+          "legacy_fatal_inf_pct": 0.38,
+          "rx_fatal_inf_n": 2,
+          "rx_fatal_inf_pct": 0.15
+        },
+        "US_NonHCP": {
+          "n": 167,
+          "share_of_axis_pct": 6.4,
+          "legacy_fatal_inf_n": 0,
+          "legacy_fatal_inf_pct": 0.0,
+          "rx_fatal_inf_n": 0,
+          "rx_fatal_inf_pct": 0.0
+        },
+        "NonUS_HCP": {
+          "n": 1003,
+          "share_of_axis_pct": 38.44,
+          "legacy_fatal_inf_n": 23,
+          "legacy_fatal_inf_pct": 2.29,
+          "rx_fatal_inf_n": 15,
+          "rx_fatal_inf_pct": 1.5
+        },
+        "NonUS_NonHCP": {
+          "n": 127,
+          "share_of_axis_pct": 4.87,
+          "legacy_fatal_inf_n": 4,
+          "legacy_fatal_inf_pct": 3.15,
+          "rx_fatal_inf_n": 3,
+          "rx_fatal_inf_pct": 2.36
+        }
+      }
+    }
+  },
+  "calibration_uncertainty": {
+    "MM_BCMA_TCE_vs_BCMA_CART__FATAL_INF": {
+      "n_nonzero_negative_controls": 13,
+      "posterior_mean_mu": 0.3367,
+      "posterior_mean_sigma": 0.1761,
+      "posterior_predictive_two_sided_p": 0.24527258788150144,
+      "plug_in_p_at_posterior_mean_mu_sigma0": 0.0005187254553300804,
+      "prior": "mu ~ Normal(0, 1); sigma ~ HalfNormal(0.35); conditional binomial likelihood, 41-point Gauss-Hermite",
+      "stored_plug_in": {
+        "stored_p_cal": 0.0011489652830900044,
+        "stored_mu_null": 0.352,
+        "stored_sigma_null": 0.0,
+        "stored_ror_cal": 1.2543
+      }
+    },
+    "MM_BCMA_TCE_vs_GPRC5D__FATAL_INF": {
+      "n_nonzero_negative_controls": 11,
+      "posterior_mean_mu": -0.1342,
+      "posterior_mean_sigma": 0.1514,
+      "posterior_predictive_two_sided_p": 0.011437147291651352,
+      "plug_in_p_at_posterior_mean_mu_sigma0": 4.3477107799819e-21,
+      "prior": "mu ~ Normal(0, 1); sigma ~ HalfNormal(0.35); conditional binomial likelihood, 41-point Gauss-Hermite",
+      "stored_plug_in": {
+        "stored_p_cal": 3.3885370698808054e-22,
+        "stored_mu_null": -0.17097,
+        "stored_sigma_null": 0.0,
+        "stored_ror_cal": 3.846
+      }
+    },
+    "MM_BCMA_TCE_vs_BCMA_CART__RX_FATAL_INF": {
+      "n_nonzero_negative_controls": 13,
+      "posterior_mean_mu": 0.3367,
+      "posterior_mean_sigma": 0.1761,
+      "posterior_predictive_two_sided_p": 0.24892371130216723,
+      "plug_in_p_at_posterior_mean_mu_sigma0": 0.0012473065413888163,
+      "prior": "mu ~ Normal(0, 1); sigma ~ HalfNormal(0.35); conditional binomial likelihood, 41-point Gauss-Hermite",
+      "stored_plug_in": null
+    },
+    "MM_BCMA_TCE_vs_GPRC5D__RX_FATAL_INF": {
+      "n_nonzero_negative_controls": 11,
+      "posterior_mean_mu": -0.1342,
+      "posterior_mean_sigma": 0.1514,
+      "posterior_predictive_two_sided_p": 0.003277189147345462,
+      "plug_in_p_at_posterior_mean_mu_sigma0": 8.006630439878489e-19,
+      "prior": "mu ~ Normal(0, 1); sigma ~ HalfNormal(0.35); conditional binomial likelihood, 41-point Gauss-Hermite",
+      "stored_plug_in": null
+    }
+  },
+  "multiverse_specification_audit": {
+    "MM_BCMA_TCE_vs_GPRC5D_TCE__FATAL_INF": {
+      "label": "MM: BCMA\u00d7CD3 TCE vs GPRC5D\u00d7CD3 TCE \u2014 Fatal Infection",
+      "n_evaluable": 28,
+      "n_same_direction": 28,
+      "n_sig_same_direction": 26,
+      "median_or": 2.998,
+      "n_excluded": 0,
+      "excluded": []
+    },
+    "MM_BCMA_TCE_vs_BCMA_CART__FATAL_INF": {
+      "label": "MM: BCMA\u00d7CD3 TCE vs BCMA CAR-T \u2014 Fatal Infection",
+      "n_evaluable": 28,
+      "n_same_direction": 23,
+      "n_sig_same_direction": 17,
+      "median_or": 1.659,
+      "n_excluded": 0,
+      "excluded": []
+    },
+    "BNHL_CD20_TCE_vs_CD19_CART__FATAL_INF": {
+      "label": "B-NHL: CD20\u00d7CD3 TCE vs CD19 CAR-T \u2014 Fatal Infection",
+      "n_evaluable": 28,
+      "n_same_direction": 25,
+      "n_sig_same_direction": 16,
+      "median_or": 1.245,
+      "n_excluded": 0,
+      "excluded": []
+    },
+    "SOLID_CD3_TCE_vs_AMIV_MONO__CRS": {
+      "label": "Solid Tumors: CD3 TCE vs Monotherapy Amivantamab \u2014 CRS/Hyperinflammation",
+      "n_evaluable": 26,
+      "n_same_direction": 26,
+      "n_sig_same_direction": 26,
+      "median_or": 202.182,
+      "n_excluded": 2,
+      "excluded": [
+        {
+          "spec": "S21_Non_COVID_Infections_Only",
+          "reason": "Non-infection outcome; non-COVID specification duplicates the primary specification",
+          "or_ignored": null
+        },
+        {
+          "spec": "S28_Late_TTO_Gt180d",
+          "reason": "Zero events in both arms; continuity correction discarded",
+          "or_ignored": null
+        }
+      ]
+    },
+    "PAN_CART_vs_CD3_TCE__SPM_HEM_TCELL": {
+      "label": "Pan-Cancer: CAR-T vs CD3 TCE \u2014 Hematologic/T-Cell SPM",
+      "n_evaluable": 27,
+      "n_same_direction": 27,
+      "n_sig_same_direction": 27,
+      "median_or": 6.824,
+      "n_excluded": 1,
+      "excluded": [
+        {
+          "spec": "S21_Non_COVID_Infections_Only",
+          "reason": "Non-infection outcome; non-COVID specification duplicates the primary specification",
+          "or_ignored": null
+        }
+      ]
+    }
+  },
+  "amivantamab_triple_combination": {
+    "n": 37,
+    "fatal_n": 3,
+    "fatal_pct": 8.11,
+    "cytopenia_pct": 5.41,
+    "fatal_inf_pct": 0.0,
+    "mono_n": 2609,
+    "chemo_n": 1258,
+    "laz_n": 598,
+    "sum_with_triple_equals_amivantamab": 4502,
+    "amivantamab_n": 4502
+  },
+  "trial_arm_audit": {
+    "rule": "One experimental arm per trial, the largest serious-event denominator that names the product and is not a control, pre-crossover, or retreatment cohort. Infection counts are the largest single Infections and infestations preferred term, not the sum of terms and not a count of unique infected participants.",
+    "per_drug_largest_arm": [
+      {
+        "drug": "axicabtagene ciloleucel",
+        "trial_name": "ZUMA-7",
+        "nctId": "NCT03391466",
+        "arm_title": "Axicabtagene Ciloleucel Treatment",
+        "n_at_risk": 170,
+        "max_single_infection_term_per_100": 9.41,
+        "term_sum_per_100": 32.94,
+        "faers_inf_pct": 15.76,
+        "faers_crs_pct": 50.99,
+        "trial_crs_pct": 0.0
+      },
+      {
+        "drug": "blinatumomab",
+        "trial_name": "TOWER",
+        "nctId": "NCT02013167",
+        "arm_title": "Blinatumomab",
+        "n_at_risk": 267,
+        "max_single_infection_term_per_100": 4.87,
+        "term_sum_per_100": 37.45,
+        "faers_inf_pct": 15.29,
+        "faers_crs_pct": 13.35,
+        "trial_crs_pct": 2.62
+      },
+      {
+        "drug": "brexucabtagene autoleucel",
+        "trial_name": "ZUMA-2",
+        "nctId": "NCT02601313",
+        "arm_title": "Cohort 1: 2 x 10^6 Brexucabtagene Autoleucel",
+        "n_at_risk": 68,
+        "max_single_infection_term_per_100": 17.65,
+        "term_sum_per_100": 48.53,
+        "faers_inf_pct": 14.85,
+        "faers_crs_pct": 47.58,
+        "trial_crs_pct": 0.0
+      },
+      {
+        "drug": "ciltacabtagene autoleucel",
+        "trial_name": "CARTITUDE-4",
+        "nctId": "NCT04181827",
+        "arm_title": "Arm B: JNJ-68284528 (Ciltacabtagene Autoleucel [Cilta-cel])",
+        "n_at_risk": 208,
+        "max_single_infection_term_per_100": 5.77,
+        "term_sum_per_100": 34.62,
+        "faers_inf_pct": 13.5,
+        "faers_crs_pct": 15.4,
+        "trial_crs_pct": 3.37
+      },
+      {
+        "drug": "elranatamab",
+        "trial_name": "MagnetisMM-3",
+        "nctId": "NCT04649359",
+        "arm_title": "Cohort A",
+        "n_at_risk": 123,
+        "max_single_infection_term_per_100": 12.2,
+        "term_sum_per_100": 66.67,
+        "faers_inf_pct": 34.37,
+        "faers_crs_pct": 18.46,
+        "trial_crs_pct": 13.01
+      },
+      {
+        "drug": "epcoritamab",
+        "trial_name": "EPCORE_DLBCL-1",
+        "nctId": "NCT04628494",
+        "arm_title": "Epcoritamab",
+        "n_at_risk": 236,
+        "max_single_infection_term_per_100": 18.64,
+        "term_sum_per_100": 61.86,
+        "faers_inf_pct": 34.2,
+        "faers_crs_pct": 32.35,
+        "trial_crs_pct": 26.27
+      },
+      {
+        "drug": "idecabtagene vicleucel",
+        "trial_name": "KarMMa",
+        "nctId": "NCT03361748",
+        "arm_title": "BB2121",
+        "n_at_risk": 137,
+        "max_single_infection_term_per_100": 10.95,
+        "term_sum_per_100": 48.91,
+        "faers_inf_pct": 11.81,
+        "faers_crs_pct": 60.83,
+        "trial_crs_pct": 16.06
+      },
+      {
+        "drug": "lisocabtagene maraleucel",
+        "trial_name": "TRANSFORM",
+        "nctId": "NCT03575351",
+        "arm_title": "Liso-cel Arm Only",
+        "n_at_risk": 92,
+        "max_single_infection_term_per_100": 2.17,
+        "term_sum_per_100": 14.13,
+        "faers_inf_pct": 17.42,
+        "faers_crs_pct": 43.23,
+        "trial_crs_pct": 13.04
+      },
+      {
+        "drug": "tebentafusp",
+        "trial_name": "IMCgp100-202",
+        "nctId": "NCT03070392",
+        "arm_title": "Tebentafusp",
+        "n_at_risk": 245,
+        "max_single_infection_term_per_100": 0.41,
+        "term_sum_per_100": 1.63,
+        "faers_inf_pct": 4.67,
+        "faers_crs_pct": 22.96,
+        "trial_crs_pct": 9.8
+      },
+      {
+        "drug": "tisagenlecleucel",
+        "trial_name": "JULIET",
+        "nctId": "NCT02445248",
+        "arm_title": "Tisagenlecleucel - All Patients",
+        "n_at_risk": 115,
+        "max_single_infection_term_per_100": 7.83,
+        "term_sum_per_100": 34.78,
+        "faers_inf_pct": 22.37,
+        "faers_crs_pct": 43.92,
+        "trial_crs_pct": 26.96
+      }
+    ],
+    "correlation": {
+      "n_drugs": 10,
+      "total_audited_arm_n": 1661,
+      "pearson_max_term_vs_faers_inf_r": 0.595,
+      "pearson_max_term_vs_faers_inf_p": 0.06973173274190667,
+      "spearman_max_term_vs_faers_inf_rho": 0.43,
+      "spearman_max_term_vs_faers_inf_p": 0.21449233253280775,
+      "spearman_crs_rho": 0.109,
+      "spearman_crs_p": 0.7634826463741492
+    },
+    "flagged_transform_zuma_retreat": [
+      {
+        "drug": "axicabtagene ciloleucel",
+        "trial_name": "ZUMA-1",
+        "nctId": "NCT02348216",
+        "audited": true,
+        "arm_title": "Phase 2 (Pivotal Study): Cohort 1",
+        "n_at_risk": 77,
+        "excluded_arms": [
+          {
+            "title": "Retreatment Axicabtagene Ciloleucel: Phase 1",
+            "reason": "Control, crossover, or retreatment arm"
+          },
+          {
+            "title": "Retreatment Axicabtagene Ciloleucel: Phase 2 Cohort 1",
+            "reason": "Control, crossover, or retreatment arm"
+          },
+          {
+            "title": "Retreatment Axicabtagene Ciloleucel: Phase 2 Cohort 2",
+            "reason": "Control, crossover, or retreatment arm"
+          },
+          {
+            "title": "Retreatment Axicabtagene Ciloleucel: Phase 2 Cohort 3",
+            "reason": "Control, crossover, or retreatment arm"
+          },
+          {
+            "title": "Retreatment Axicabtagene Ciloleucel: Phase 2 Cohort 4",
+            "reason": "Control, crossover, or retreatment arm"
+          },
+          {
+            "title": "Retreatment Axicabtagene Ciloleucel: Phase 2 Cohort 5",
+            "reason": "Control, crossover, or retreatment arm"
+          },
+          {
+            "title": "Retreatment Axicabtagene Ciloleucel: Phase 2 Cohort 6",
+            "reason": "Control, crossover, or retreatment arm"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "drug": "axicabtagene ciloleucel",
+        "trial_name": "ZUMA-7",
+        "nctId": "NCT03391466",
+        "audited": true,
+        "arm_title": "Axicabtagene Ciloleucel Treatment",
+        "n_at_risk": 170,
+        "excluded_arms": [
+          {
+            "title": "Standard of Care Therapy",
+            "reason": "Control, crossover, or retreatment arm"
+          },
+          {
+            "title": "Retreatment Axicabtagene Ciloleucel",
+            "reason": "Control, crossover, or retreatment arm"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "drug": "axicabtagene ciloleucel",
+        "trial_name": "ZUMA-5",
+        "nctId": "NCT03105336",
+        "audited": true,
+        "arm_title": "Axicabtagene Ciloleucel: Follicular Lymphoma",
+        "n_at_risk": 124,
+        "excluded_arms": [
+          {
+            "title": "Axicabtagene Ciloleucel: Retreatment (FL)",
+            "reason": "Control, crossover, or retreatment arm"
+          },
+          {
+            "title": "Axicabtagene Ciloleucel: Retreatment (MZL)",
+            "reason": "Control, crossover, or retreatment arm"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "drug": "lisocabtagene maraleucel",
+        "trial_name": "TRANSFORM",
+        "nctId": "NCT03575351",
+        "audited": true,
+        "arm_title": "Liso-cel Arm Only",
+        "n_at_risk": 92,
+        "excluded_arms": [
+          {
+            "title": "SOC Arm (Pre-crossover Only)",
+            "reason": "Control, crossover, or retreatment arm"
+          },
+          {
+            "title": "SOC-JCAR017 Arm Pre- and Post-Crossover (All Crossed)",
+            "reason": "Control, crossover, or retreatment arm"
+          }
+        ],
+        "reason": null
+      },
+      {
+        "drug": "brexucabtagene autoleucel",
+        "trial_name": "ZUMA-2",
+        "nctId": "NCT02601313",
+        "audited": true,
+        "arm_title": "Cohort 1: 2 x 10^6 Brexucabtagene Autoleucel",
+        "n_at_risk": 68,
+        "excluded_arms": [
+          {
+            "title": "2 x 10^6 Axicabtagene Ciloleucel",
+            "reason": "Drug name absent from arm title and description"
+          },
+          {
+            "title": "Retreatment Cohort 1",
+            "reason": "Control, crossover, or retreatment arm"
+          },
+          {
+            "title": "Retreatment Cohort 2",
+            "reason": "Control, crossover, or retreatment arm"
+          }
+        ],
+        "reason": null
+      }
+    ]
+  },
+  "uspi_sentence_audit": {
+    "products_lacking_sentence_level_infection_percentage": [
+      "tebentafusp"
+    ],
+    "n_sentence_verified_infection_percentage": 16,
+    "spearman_crs_all_17": {
+      "rho": 0.52,
+      "p": 0.03253716699175945
+    },
+    "spearman_crs_sentence_verified_subset": {
+      "rho": 0.579,
+      "p": 0.01866252941771194,
+      "n": 16
+    },
+    "spearman_g3inf_sentence_verified_subset": {
+      "rho": 0.167,
+      "p": 0.5375855725875549,
+      "n": 16
+    }
+  },
+  "uspi_sentence_rows": [
+    {
+      "drug": "teclistamab",
+      "uspi_g34_or_serious_inf_pct": 35.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "elranatamab",
+      "uspi_g34_or_serious_inf_pct": 31.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "linvoseltamab",
+      "uspi_g34_or_serious_inf_pct": 38.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "talquetamab",
+      "uspi_g34_or_serious_inf_pct": 17.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "epcoritamab",
+      "uspi_g34_or_serious_inf_pct": 15.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "glofitamab",
+      "uspi_g34_or_serious_inf_pct": 10.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "mosunetuzumab",
+      "uspi_g34_or_serious_inf_pct": 14.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "blinatumomab",
+      "uspi_g34_or_serious_inf_pct": 25.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "tarlatamab",
+      "uspi_g34_or_serious_inf_pct": 14.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "tebentafusp",
+      "uspi_g34_or_serious_inf_pct": 1.6,
+      "percentage_token_present": false,
+      "percentage_near_infection_word": false
+    },
+    {
+      "drug": "axicabtagene ciloleucel",
+      "uspi_g34_or_serious_inf_pct": 17.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "tisagenlecleucel",
+      "uspi_g34_or_serious_inf_pct": 33.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "lisocabtagene maraleucel",
+      "uspi_g34_or_serious_inf_pct": 12.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "brexucabtagene autoleucel",
+      "uspi_g34_or_serious_inf_pct": 33.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "idecabtagene vicleucel",
+      "uspi_g34_or_serious_inf_pct": 21.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "ciltacabtagene autoleucel",
+      "uspi_g34_or_serious_inf_pct": 24.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    },
+    {
+      "drug": "amivantamab",
+      "uspi_g34_or_serious_inf_pct": 2.0,
+      "percentage_token_present": true,
+      "percentage_near_infection_word": true
+    }
+  ]
+}
