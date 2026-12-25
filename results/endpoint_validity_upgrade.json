@@ -1634,7 +1634,7 @@
       "label": "MM: BCMA\u00d7CD3 TCE vs GPRC5D\u00d7CD3 TCE \u2014 Fatal Infection",
       "n_evaluable": 28,
       "n_same_direction": 28,
-      "n_sig_same_direction": 26,
+      "n_sig_p05_same_direction": 26,
       "median_or": 2.998,
       "n_excluded": 0,
       "excluded": []
@@ -1643,7 +1643,7 @@
       "label": "MM: BCMA\u00d7CD3 TCE vs BCMA CAR-T \u2014 Fatal Infection",
       "n_evaluable": 28,
       "n_same_direction": 23,
-      "n_sig_same_direction": 17,
+      "n_sig_p05_same_direction": 17,
       "median_or": 1.659,
       "n_excluded": 0,
       "excluded": []
@@ -1652,7 +1652,7 @@
       "label": "B-NHL: CD20\u00d7CD3 TCE vs CD19 CAR-T \u2014 Fatal Infection",
       "n_evaluable": 28,
       "n_same_direction": 25,
-      "n_sig_same_direction": 16,
+      "n_sig_p05_same_direction": 16,
       "median_or": 1.245,
       "n_excluded": 0,
       "excluded": []
@@ -1661,7 +1661,7 @@
       "label": "Solid Tumors: CD3 TCE vs Monotherapy Amivantamab \u2014 CRS/Hyperinflammation",
       "n_evaluable": 26,
       "n_same_direction": 26,
-      "n_sig_same_direction": 26,
+      "n_sig_p05_same_direction": 26,
       "median_or": 202.182,
       "n_excluded": 2,
       "excluded": [
@@ -1681,7 +1681,7 @@
       "label": "Pan-Cancer: CAR-T vs CD3 TCE \u2014 Hematologic/T-Cell SPM",
       "n_evaluable": 27,
       "n_same_direction": 27,
-      "n_sig_same_direction": 27,
+      "n_sig_p05_same_direction": 27,
       "median_or": 6.824,
       "n_excluded": 1,
       "excluded": [

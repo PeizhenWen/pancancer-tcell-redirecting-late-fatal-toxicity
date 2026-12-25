@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Endpoint-validity, reporting-stratum, and trial-arm audit for Study.
+Endpoint-validity, reporting-stratum, and trial-arm audit for T-Cell Redirecting Therapy Pharmacovigilance Study.
 
 Recomputes, from the frozen public ICSRs and the pre-specified cohort:
   1. Reaction-outcome fatal infection (MedDRA outcome code 5), versus report-level
@@ -30,9 +30,9 @@ RES = ARTICLE_DIR / "_WORK" / "03_results"
 RAW = ARTICLE_DIR / "_WORK" / "01_raw_data"
 BY_DRUG = RAW / "primary" / "icsr_by_drug"
 
-spec = importlib.util.spec_from_file_location("p02_analyze", CODE)
-study = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(study)
+spec = importlib.util.spec_from_file_location("pv_analyze", CODE)
+p02 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(p02)
 
 
 def r3(x):
@@ -58,7 +58,7 @@ def reaction_flags_for_cohort(ids):
     import gzip
     wanted = set(ids)
     best = {}
-    for drug in study.DRUG_META:
+    for drug in p02.DRUG_META:
         path = BY_DRUG / f"{drug[1]}.jsonl.gz"
         with gzip.open(path, "rt", encoding="utf-8") as gz:
             for line in gz:
@@ -79,11 +79,11 @@ def reaction_flags_for_cohort(ids):
                     if not pt:
                         continue
                     out = str(rx.get("out") or "")
-                    if pt in study.SEVERE_INFECTION_PTS:
+                    if pt in p02.SEVERE_INFECTION_PTS:
                         inf_out.append(out)
-                    if pt in study.CRS_HYPERINFLAM_PTS:
+                    if pt in p02.CRS_HYPERINFLAM_PTS:
                         crs_out.append(out)
-                    if pt in study.ICANS_ACUTE_NEURO_PTS:
+                    if pt in p02.ICANS_ACUTE_NEURO_PTS:
                         icans_out.append(out)
                 best[rid] = ((ver, rcd), inf_out, crs_out, icans_out)
     rows = []
@@ -257,7 +257,7 @@ def mantel_haenszel(df, mask_exp, mask_comp, ycol, extra_mask=None):
 def fit_pair(df, mask_exp, mask_comp, ycol, include_comeds):
     sub = df.loc[mask_exp | mask_comp].copy()
     sub["_exp"] = mask_exp.loc[sub.index].astype(int)
-    return study.fit_adjusted_logistic(sub, "_exp", ycol, include_comeds=include_comeds)
+    return p02.fit_adjusted_logistic(sub, "_exp", ycol, include_comeds=include_comeds)
 
 
 def crude_ror(df, mask_exp, mask_comp, ycol):
@@ -265,7 +265,7 @@ def crude_ror(df, mask_exp, mask_comp, ycol):
     c = df.loc[mask_comp, ycol]
     a = int(e.sum())
     cc = int(c.sum())
-    st = study.calc_ror_ic(a, int(len(e) - a), cc, int(len(c) - cc))
+    st = p02.calc_ror_ic(a, int(len(e) - a), cc, int(len(c) - cc))
     return {
         "a": a, "n_exp": int(len(e)), "rate_exp_pct": st["rate_exp_pct"],
         "c": cc, "n_comp": int(len(c)), "rate_comp_pct": st["rate_comp_pct"],
@@ -409,7 +409,7 @@ def multiverse_audit(master):
             "label": md["label"],
             "n_evaluable": len(ors),
             "n_same_direction": same,
-            "n_sig_same_direction": sig,
+            "n_sig_p05_same_direction": sig,
             "median_or": r3(float(np.median(ors))) if ors else None,
             "n_excluded": len(excluded),
             "excluded": excluded,
@@ -441,7 +441,7 @@ DRUG_ALIASES = {
 
 
 def _mentions_drug(text, drug):
-    brand = study.DRUG_INFO[drug]["brand"].lower()
+    brand = p02.DRUG_INFO[drug]["brand"].lower()
     generic = drug.split()[0].lower()
     aliases = DRUG_ALIASES.get(drug, ())
     return generic in text or brand in text or any(a in text for a in aliases)

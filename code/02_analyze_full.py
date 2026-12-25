@@ -2,7 +2,7 @@
 """
 Stage 1 — Complete 6-Axis De-Confounded Pharmacovigilance, Three-Window Weibull TTO,
 30-PT Empirical Null Calibration (q_cal), 28-Spec Multiverse, VanderWeele E-Values,
-and 16-Product Pivotal Clinical Trial Denominator Calibration for Study.
+and 16-Product Pivotal Clinical Trial Denominator Calibration for T-Cell Redirecting Therapy Pharmacovigilance Study.
 
 ZERO fabricated/placeholder numbers: 100% deterministic computation from real frozen files
 in _WORK/01_raw_data/. Outputs frozen JSON truth file (_WORK/03_results/master_results.json)
@@ -1305,7 +1305,7 @@ def run_tto_weibull_and_missingness(df_primary):
 # ---------------------------------------------------------------------------
 def run_28_spec_multiverse(df_all, df_era, df_ps, df_primary):
     print("=== STEP 4: Running 28-Specification Multiverse Sensitivity Analysis ===", flush=True)
-    # 5 primary clinical hypotheses tested across all 28 specifications
+    # 5 flagship clinical hypotheses tested across all 28 specifications
     FLAGSHIPS = [
         ("MM_BCMA_TCE_vs_GPRC5D_TCE__FATAL_INF",
          lambda d: d["target_axis"] == "MM_BCMA_CD3",
@@ -1432,7 +1432,7 @@ def run_28_spec_multiverse(df_all, df_era, df_ps, df_primary):
             "label": flabel,
             "n_specs_evaluable": len(valid_ors),
             "n_same_direction": same_dir,
-            "n_sig_same_direction": sig_same,
+            "n_sig_p05_same_direction": sig_same,
             "median_or": round(float(np.median(valid_ors)), 3) if valid_ors else None,
             "min_or": round(float(np.min(valid_ors)), 3) if valid_ors else None,
             "max_or": round(float(np.max(valid_ors)), 3) if valid_ors else None,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Stage 1 — Complete Real Public Data Download for Study (v2: gzip + limit=500 + search_after)
+Stage 1 — Complete Real Public Data Download for T-Cell Redirecting Therapy Pharmacovigilance Study (v2: gzip + limit=500 + search_after)
 100% Real Instant-Open Public APIs (ZERO WAF/CAPTCHA bypass, ZERO fabricated data):
   1. Global FAERS background counts (2017-01-01 to 2026-09-30) for 30 pre-specified negative-control PTs & key PTs
   2. ClinicalTrials.gov API v2 full AE/mortality/participant-flow JSONs across 32 pivotal trials of all 16 T-cell therapies + amivantamab
@@ -488,7 +488,7 @@ def update_manifest():
             })
     total_bytes = sum(f["bytes"] for f in files)
     (RAW_DIR / "DATA_MANIFEST.json").write_text(json.dumps({
-        "topic_id": "study",
+        "study_slug": "pancancer-tcell-redirecting-late-fatal-toxicity",
         "article_folder": ARTICLE_DIR.name,
         "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "file_count": len(files),

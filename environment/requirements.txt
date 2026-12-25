@@ -1,0 +1,10 @@
+# Python Reproducibility Environment (Python 3.10.20)
+numpy==2.2.6
+scipy==1.15.2
+pandas==2.3.3
+statsmodels==0.14.6
+lifelines==0.30.0
+matplotlib==3.10.8
+seaborn==0.13.2
+requests==2.33.1
+Pillow==12.0.0
