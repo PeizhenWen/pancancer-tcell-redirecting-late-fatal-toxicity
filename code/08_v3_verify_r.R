@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Independent R 4.5.3 Full-Precision Cross-Verification (148 Checks, digits = NA)
+# Independent R 4.5.3 Cross-Verification for Article 18 (v3.0 high-standard CII Upgrade)
 # Writes full double-precision JSON via jsonlite::write_json(..., digits = NA)
 # and asserts strict parity against Python v3_recompute_results.json.
 
@@ -195,12 +195,19 @@ bayes_cal_r <- function(neg_list, log_ror, se) {
   sig_grid <- matrix(sigs, 101, 101, byrow = TRUE)
   mu_mean <- sum(W * mu_grid)
   sig_mean <- sum(W * sig_grid)
+  mu_var <- sum(W * (mu_grid - mu_mean)^2)
+  e_sig2 <- sum(W * (sig_grid^2))
   se_cal <- sqrt(se^2 + sig_grid^2)
   p_grid <- 2 * pnorm(-abs((log_ror - mu_grid) / se_cal))
   post_p <- sum(W * p_grid)
   plug_p <- 2 * pnorm(-abs((log_ror - mu_mean) / se))
+  se_total <- sqrt(se^2 + e_sig2 + mu_var)
+  cal_log_ror <- log_ror - mu_mean
   list(posterior_mean_mu = mu_mean, posterior_mean_sigma = sig_mean,
-       plug_in_p_sigma0 = plug_p, posterior_predictive_p = post_p)
+       plug_in_p_sigma0 = plug_p, posterior_predictive_p = post_p,
+       calibrated_ror = exp(cal_log_ror),
+       calibrated_ci_lo = exp(cal_log_ror - 1.96 * se_total),
+       calibrated_ci_hi = exp(cal_log_ror + 1.96 * se_total))
 }
 
 # Helper: exact Weibull MLE via survival::survreg
@@ -272,7 +279,10 @@ c_specs <- list(
   SOLID_CD3_vs_AMIV__CRS = list(solid_tce, amiv, "CRS_HYPERINFLAM"),
   SOLID_CD3_vs_AMIV__EXACT_CRS_PT = list(solid_tce, amiv, "exact_crs_pt"),
   SOLID_CD3_vs_AMIV__FATAL_INF = list(solid_tce, amiv, "FATAL_SEVERE_INFECTION"),
-  PAN_CART_vs_TCE__SPM_HEM = list(cart, tce, "SPM_HEM_TCELL")
+  PAN_CART_vs_TCE__SPM_HEM = list(cart, tce, "SPM_HEM_TCELL"),
+  PAN_CART_vs_TCE__SPM_EXPLICIT_SEC = list(cart, tce, "spm_explicit_sec_only"),
+  PAN_CART_vs_TCE__SPM_TCELL_ONLY = list(cart, tce, "spm_tcell_only"),
+  PAN_CART_vs_TCE__SPM_EXPLICIT_SEC_OR_TCELL = list(cart, tce, "spm_explicit_sec_or_tcell")
 )
 
 r_contrasts <- list()
@@ -318,6 +328,9 @@ for (pair in list(
   record_check(paste0("bayes.", nm, ".mu"), rb$posterior_mean_mu, pb$posterior_mean_mu, 1e-6)
   record_check(paste0("bayes.", nm, ".sigma"), rb$posterior_mean_sigma, pb$posterior_mean_sigma, 1e-6)
   record_check(paste0("bayes.", nm, ".post_p"), rb$posterior_predictive_p, pb$posterior_predictive_p, 1e-6)
+  record_check(paste0("bayes.", nm, ".cal_ror"), rb$calibrated_ror, pb$calibrated_ror, 1e-6)
+  record_check(paste0("bayes.", nm, ".cal_ci_lo"), rb$calibrated_ci_lo, pb$calibrated_ci_lo, 1e-6)
+  record_check(paste0("bayes.", nm, ".cal_ci_hi"), rb$calibrated_ci_hi, pb$calibrated_ci_hi, 1e-6)
 }
 
 # 4. Verify Weibull MLE + Mann-Whitney U
@@ -356,12 +369,18 @@ uspi_inf <- Filter(function(r) !is.null(r$uspi_g34_or_ser_inf_pct), py$uspi_corr
 ri_u <- suppressWarnings(cor.test(vapply(uspi_inf, `[[`, numeric(1), "uspi_g34_or_ser_inf_pct"),
                                   vapply(uspi_inf, `[[`, numeric(1), "faers_inf_pct"), method = "spearman"))
 record_check("uspi.inf_rho", as.numeric(ri_u$estimate), py$uspi_corrected_benchmark$spearman_inf_severe$rho, 1e-6)
+ri_u_ser <- suppressWarnings(cor.test(vapply(uspi_inf, `[[`, numeric(1), "uspi_g34_or_ser_inf_pct"),
+                                      vapply(uspi_inf, `[[`, numeric(1), "faers_inf_serious_pct"), method = "spearman"))
+record_check("uspi.inf_serious_rho", as.numeric(ri_u_ser$estimate), py$uspi_corrected_benchmark$spearman_inf_serious_only$rho, 1e-6)
 
 ct_rows <- py$ctgov_audited_benchmark$rows
 ct_p <- cor.test(vapply(ct_rows, `[[`, numeric(1), "max_single_infection_term_per_100"),
                  vapply(ct_rows, `[[`, numeric(1), "faers_inf_pct_exact"), method = "pearson")
 record_check("ctgov.pearson_r", as.numeric(ct_p$estimate), py$ctgov_audited_benchmark$max_single_pt_vs_faers_inf$pearson_r, 1e-6)
 record_check("ctgov.pearson_p", as.numeric(ct_p$p.value), py$ctgov_audited_benchmark$max_single_pt_vs_faers_inf$pearson_p, 1e-6)
+ct_p_ser <- cor.test(vapply(ct_rows, `[[`, numeric(1), "max_single_infection_term_per_100"),
+                     vapply(ct_rows, `[[`, numeric(1), "faers_inf_serious_pct_exact"), method = "pearson")
+record_check("ctgov.inf_serious_r", as.numeric(ct_p_ser$estimate), py$ctgov_audited_benchmark$max_single_pt_vs_faers_inf_serious$pearson_r, 1e-6)
 
 n_pass <- sum(vapply(checks, function(x) isTRUE(x$pass), logical(1)))
 n_tot <- length(checks)

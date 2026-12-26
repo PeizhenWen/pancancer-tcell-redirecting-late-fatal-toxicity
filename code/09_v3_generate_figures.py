@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-T-Cell Redirecting Therapy Pharmacovigilance Study — Publication-Grade Vector Figures (Figure 1-4 + S1-S3).
+Article 18 (v3.0 high-standard CII Upgrade) — Publication-Grade Vector Figures (Figure 1-4 + S1-S3).
 
 Strict monotonic panel alignment with Results §3.1-§3.5:
   - Figure 1 (a-c): Pan-cancer fatal-infection landscape, reaction-level audit, 7-domain matrix (§3.1)
@@ -35,7 +35,7 @@ import pandas as pd
 
 ARTICLE = Path(__file__).resolve().parents[2]
 RES = ARTICLE / "_WORK" / "03_results"
-FIG_DIR = ARTICLE / "_WORK" / "04_figures"
+FIG_DIR = ARTICLE / "_WORK" / "04_figures" / "v3_cii"
 PREV_DIR = FIG_DIR / "previews_300dpi"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 PREV_DIR.mkdir(parents=True, exist_ok=True)
@@ -235,17 +235,17 @@ def make_figure_1(v3):
             axB.text(left + pct / 2, 0.19, f"{dr(pct,1)}%", ha="center", va="bottom", fontsize=6.0, color="#A84C28", fontweight="bold")
         left += pct
     axB.text(0, 0.42, "3. Co-coded CRS or acute neurotoxicity (N = 3,325)", fontsize=6.4, fontweight="bold", ha="left", va="bottom")
-    axB.text(0, -0.28, f"CRS: {n_crs:,} | ICANS only: {n_ic_only:,} | Neither: {n_none:,}",
-             fontsize=6.0, color="black", ha="left", va="top")
+    axB.text(0, -0.28, f"CRS: {n_crs:,} | Acute neuro. only: {n_ic_only:,} | Neither: {n_none:,}",
+             fontsize=5.8, color="black", ha="left", va="top")
 
     leg_items = [(0, NAVY, "Coded"), (21, SLATE, "Unk."), (37, GOLD, "Non-fat."), (60, TEAL, "Excl."), (78, BLUE, "Multi")]
     for sx, scol, slab in leg_items:
         axB.add_patch(plt.Rectangle((sx, 2.98), 3.6, 0.11, color=scol, clip_on=False))
         axB.text(sx + 4.8, 3.035, slab, fontsize=5.8, va="center", ha="left")
-    leg_items2 = [(0, VERM, "Co-coded CRS"), (36, CORAL, "ICANS only"), (69, PURPLE, "Neither")]
+    leg_items2 = [(0, VERM, "Co-coded CRS"), (32, CORAL, "Acute neuro. only"), (74, PURPLE, "Neither")]
     for sx, scol, slab in leg_items2:
         axB.add_patch(plt.Rectangle((sx, -0.60), 3.6, 0.11, color=scol, clip_on=False))
-        axB.text(sx + 4.8, -0.545, slab, fontsize=5.8, va="center", ha="left")
+        axB.text(sx + 4.8, -0.545, slab, fontsize=5.6, va="center", ha="left")
 
     axB.set_xlim(0, 100)
     axB.set_ylim(-0.78, 3.22)
@@ -260,8 +260,8 @@ def make_figure_1(v3):
     axC = fig.add_subplot(gs[1, :])
     cols = [
         ("crs_pct", "CRS\ncomposite"),
-        ("icans_pct", "Acute\nICANS"),
-        ("inf_pct", "Severe\ninfection"),
+        ("icans_pct", "Acute\nneurotox."),
+        ("inf_pct", "Any inf.\nPT"),
         ("report_fi_pct", "Fatal inf.\n(report)"),
         ("rx_fi_pct", "Fatal inf.\n(coded)"),
         ("dneuro_pct", "Delayed\nneuro."),
@@ -414,7 +414,7 @@ def make_figure_2(v3):
     axB.set_xlim(0, 6.8); axB.set_xticks([0, 1, 2, 3, 4, 5, 6])
     axB.set_ylim(-0.72, len(b_rows) - 0.35); axB.invert_yaxis()
     axB.set_xlabel("−log10(two-sided calibrated P; capped at 6)", fontsize=6.8)
-    axB.set_title("Corrected Bayesian empirical-null", loc="left", fontsize=7.5, fontweight="bold")
+    axB.set_title("Bayesian empirical-null (crude ROR)", loc="left", fontsize=7.4, fontweight="bold")
     axB.legend(frameon=False, loc="lower right", fontsize=5.9)
     despine(axB)
     posB = axB.get_position()
@@ -544,6 +544,7 @@ def make_figure_3(v3):
         blk = mv[key]
         evals = [s for s in blk["specs"] if s.get("evaluable")]
         crude_ors = [s["or"] for s in evals if s["mode"] == "crude"]
+        logit_ors = [s["or"] for s in evals if s["mode"] in ("logit_base", "logit_comed")]
         mh_or = [s["or"] for s in evals if s["mode"] == "mh"][0]
         s01_or = blk["primary_s01_or"]
         if i % 2 == 0:
@@ -551,11 +552,15 @@ def make_figure_3(v3):
         rng = np.random.default_rng(100 + i)
         jit = rng.uniform(-0.15, 0.15, size=len(crude_ors))
         axC.scatter(crude_ors, i + jit, s=16, color=BLUE, alpha=0.68, edgecolor="none", zorder=2,
-                    label="Crude cohort perturbation" if i == 0 else None)
+                    label="Crude perturbation" if i == 0 else None)
+        if logit_ors:
+            ljit = np.linspace(-0.08, 0.08, len(logit_ors))
+            axC.scatter(logit_ors, i + ljit, s=28, color=PURPLE, marker="^", edgecolor="black", lw=0.35, zorder=3,
+                        label="Logistic aOR (S20a/b)" if i == 0 else None)
         axC.scatter(s01_or, i, s=38, color=VERM, marker="D", edgecolor="black", lw=0.45, zorder=4,
-                    label="Unstratified primary ROR (S01)" if i == 0 else None)
+                    label="Primary ROR (S01)" if i == 0 else None)
         axC.scatter(mh_or, i, s=56, color=TEAL, marker="*", edgecolor="black", lw=0.4, zorder=5,
-                    label="Stratified MH OR (country × year × HCP)" if i == 0 else None)
+                    label="Stratified MH OR" if i == 0 else None)
         axC.text(26.0, i, f"{blk['n_gt1']}/{blk['n_evaluable']} > 1  |  med {dr(blk['median_or'],2)}  |  MH {dr(mh_or,2)}",
                  va="center", ha="left", fontsize=6.0, color="black", clip_on=False)
 
@@ -565,8 +570,8 @@ def make_figure_3(v3):
     axC.set_yticks(np.arange(len(mv_rows))); axC.set_yticklabels([r[0] for r in mv_rows], fontsize=6.2)
     axC.set_ylim(-0.6, len(mv_rows) - 0.4); axC.invert_yaxis()
     axC.set_xlabel("Odds ratio across evaluable sensitivity specifications (log scale)", fontsize=7.0)
-    axC.set_title("Audited reaction-coded sensitivity multiverse", loc="left", fontsize=7.6, fontweight="bold", pad=8)
-    axC.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.55, -0.18), ncol=3, fontsize=6.0)
+    axC.set_title("Audited reaction-coded multiverse (26 specs)", loc="left", fontsize=7.4, fontweight="bold", pad=10)
+    axC.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.48, -0.18), ncol=4, fontsize=5.7, columnspacing=1.0, handletextpad=0.35)
     despine(axC)
     pC = axC.get_position()
     axC.set_position([0.325, pC.y0, 0.405, pC.height])
@@ -601,18 +606,18 @@ def make_figure_4(v3, cohort):
     b1, b2 = get_tto(bcma_tce & no_h, "FATAL_SEVERE_INFECTION"), get_tto(bcma_cart & no_h, "FATAL_SEVERE_INFECTION")
     plot_ecdf(ax, a1, NAVY, "--", 1.0, f"BCMA TCE all (n={len(a1)}, med {dr(np.median(a1),0)} d)")
     plot_ecdf(ax, a2, VERM, "--", 1.0, f"BCMA CAR-T all (n={len(a2)}, med {dr(np.median(a2),0)} d)")
-    plot_ecdf(ax, b1, NAVY, "-", 1.5, f"BCMA TCE no CRS/ICANS (n={len(b1)}, med {dr(np.median(b1),0)} d)")
-    plot_ecdf(ax, b2, VERM, "-", 1.5, f"BCMA CAR-T no CRS/ICANS (n={len(b2)}, med {dr(np.median(b2),0)} d)")
+    plot_ecdf(ax, b1, NAVY, "-", 1.5, f"BCMA TCE no CRS/neuro. (n={len(b1)}, med {dr(np.median(b1),0)} d)")
+    plot_ecdf(ax, b2, VERM, "-", 1.5, f"BCMA CAR-T no CRS/neuro. (n={len(b2)}, med {dr(np.median(b2),0)} d)")
     ax.axhline(0.5, color="#AAAAAA", lw=0.65, ls=":")
     ax.text(358, 0.08, f"All dated: P = {dr(t['MM_BCMA_vs_CART__FATAL_INF']['mwu_p'],3)}\n"
-                       f"Excl. CRS/ICANS: P = {dr(t['MM_BCMA_vs_CART__FATAL_INF_NO_HYPER']['mwu_p'],2)}",
+                       f"Excl. CRS/neuro.: P = {dr(t['MM_BCMA_vs_CART__FATAL_INF_NO_HYPER']['mwu_p'],2)}",
             ha="right", va="bottom", fontsize=6.1,
             bbox={"facecolor": "white", "edgecolor": "#CCCCCC", "lw": 0.5, "pad": 2.2})
     ax.set_xlim(0, 365); ax.set_ylim(0, 1.03)
     ax.set_xlabel("Days from product start to case date", fontsize=7.0)
     ax.set_ylabel("Cumulative proportion of dated reports", fontsize=7.0)
     ax.set_title("MM report-level fatal infection", loc="left", fontsize=7.6, fontweight="bold")
-    ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.25), fontsize=5.6)
+    ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.25), fontsize=5.5)
     despine(ax); panel_letter(ax, "a", x=-0.16, y=1.05)
 
     ax = axes[0, 1]
@@ -620,18 +625,18 @@ def make_figure_4(v3, cohort):
     d1, d2 = get_tto(bcma_tce & no_h, "rx_fatal_inf"), get_tto(bcma_cart & no_h, "rx_fatal_inf")
     plot_ecdf(ax, c1, TEAL, "--", 1.0, f"BCMA TCE all (n={len(c1)}, med {dr(np.median(c1),0)} d)")
     plot_ecdf(ax, c2, PURPLE, "--", 1.0, f"BCMA CAR-T all (n={len(c2)}, med {dr(np.median(c2),0)} d)")
-    plot_ecdf(ax, d1, TEAL, "-", 1.5, f"BCMA TCE no CRS/ICANS (n={len(d1)}, med {dr(np.median(d1),0)} d)")
-    plot_ecdf(ax, d2, PURPLE, "-", 1.5, f"BCMA CAR-T no CRS/ICANS (n={len(d2)}, med {dr(np.median(d2),0)} d)")
+    plot_ecdf(ax, d1, TEAL, "-", 1.5, f"BCMA TCE no CRS/neuro. (n={len(d1)}, med {dr(np.median(d1),0)} d)")
+    plot_ecdf(ax, d2, PURPLE, "-", 1.5, f"BCMA CAR-T no CRS/neuro. (n={len(d2)}, med {dr(np.median(d2),0)} d)")
     ax.axhline(0.5, color="#AAAAAA", lw=0.65, ls=":")
     ax.text(358, 0.08, f"All dated: P = {dr(t['MM_BCMA_vs_CART__RX_FATAL_INF']['mwu_p'],3)}\n"
-                       f"Excl. CRS/ICANS: P = {dr(t['MM_BCMA_vs_CART__RX_FATAL_INF_NO_HYPER']['mwu_p'],2)}",
+                       f"Excl. CRS/neuro.: P = {dr(t['MM_BCMA_vs_CART__RX_FATAL_INF_NO_HYPER']['mwu_p'],2)}",
             ha="right", va="bottom", fontsize=6.1,
             bbox={"facecolor": "white", "edgecolor": "#CCCCCC", "lw": 0.5, "pad": 2.2})
     ax.set_xlim(0, 365); ax.set_ylim(0, 1.03)
     ax.set_xlabel("Days from product start to case date", fontsize=7.0)
     ax.set_ylabel("Cumulative proportion of dated reports", fontsize=7.0)
     ax.set_title("MM reaction-coded fatal infection (code 5)", loc="left", fontsize=7.6, fontweight="bold")
-    ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.25), fontsize=5.6)
+    ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.25), fontsize=5.5)
     despine(ax); panel_letter(ax, "b", x=-0.16, y=1.05)
 
     ax = axes[1, 0]
@@ -641,10 +646,10 @@ def make_figure_4(v3, cohort):
         ("MM BCMA CAR-T: CRS", "MM_BCMA_CART__CRS", CORAL),
         ("B-NHL CD20 TCE: CRS", "BNHL_CD20_TCE__CRS", VERM),
         ("B-NHL CD19 CAR-T: CRS", "BNHL_CD19_CART__CRS", CORAL),
-        ("MM BCMA TCE: coded inf. (no CRS)", "MM_BCMA_TCE__RX_FATAL_INF_NO_HYPER", NAVY),
-        ("MM BCMA CAR-T: coded inf. (no CRS)", "MM_BCMA_CART__RX_FATAL_INF_NO_HYPER", TEAL),
-        ("B-NHL CD20 TCE: coded inf. (no CRS)", "BNHL_CD20_TCE__RX_FATAL_INF_NO_HYPER", NAVY),
-        ("B-NHL CD19 CAR-T: coded inf. (no CRS)", "BNHL_CD19_CART__RX_FATAL_INF_NO_HYPER", TEAL),
+        ("MM BCMA TCE: coded inf. (no CRS/neuro.)", "MM_BCMA_TCE__RX_FATAL_INF_NO_HYPER", NAVY),
+        ("MM BCMA CAR-T: coded inf. (no CRS/neuro.)", "MM_BCMA_CART__RX_FATAL_INF_NO_HYPER", TEAL),
+        ("B-NHL CD20 TCE: coded inf. (no CRS/neuro.)", "BNHL_CD20_TCE__RX_FATAL_INF_NO_HYPER", NAVY),
+        ("B-NHL CD19 CAR-T: coded inf. (no CRS/neuro.)", "BNHL_CD19_CART__RX_FATAL_INF_NO_HYPER", TEAL),
     ]
     ax.axvline(1.0, color="#666666", lw=0.85, ls="--")
     ax.axhline(4.5, color="#888888", lw=0.65, ls=":")
@@ -653,22 +658,22 @@ def make_figure_4(v3, cohort):
         b, lo, hi = w["beta"], w["beta_lo"], w["beta_hi"]
         ax.errorbar(b, i, xerr=[[b - lo], [hi - b]], fmt="s" if i >= 5 else "o",
                     color=col, ecolor=col, elinewidth=1.0, capsize=1.8, markersize=4.0)
-        ax.text(1.32, i, f"β={dr(b,2)} | >30d: {dr(w['pct_gt30'],0)}%", va="center", ha="left", fontsize=5.8, color="black")
-    ax.set_yticks(np.arange(len(w_rows))); ax.set_yticklabels([r[0] for r in w_rows], fontsize=5.8)
-    ax.set_xlim(0.35, 1.98); ax.set_xticks([0.5, 0.75, 1.0, 1.25])
+        ax.text(1.32, i, f"β={dr(b,2)} | >30d: {dr(w['pct_gt30'],0)}%", va="center", ha="left", fontsize=5.7, color="black")
+    ax.set_yticks(np.arange(len(w_rows))); ax.set_yticklabels([r[0] for r in w_rows], fontsize=5.4)
+    ax.set_xlim(0.35, 2.02); ax.set_xticks([0.5, 0.75, 1.0, 1.25])
     ax.set_ylim(-0.6, len(w_rows) - 0.4); ax.invert_yaxis()
-    ax.set_xlabel("Exploratory Weibull shape β (95% CI; β < 1 early failure)", fontsize=6.8)
-    ax.set_title("Early CRS vs late infection Weibull shape", loc="left", fontsize=7.5, fontweight="bold")
-    despine(ax); panel_letter(ax, "c", x=-0.46, y=1.05)
+    ax.set_xlabel("Weibull shape β (95% CI; recorded case-date intervals)", fontsize=6.4)
+    ax.set_title("Early CRS vs late infection Weibull shape", loc="left", fontsize=7.4, fontweight="bold")
+    despine(ax); panel_letter(ax, "c", x=-0.56, y=1.05)
 
     ax = axes[1, 1]
     t_rows = [
         ("MM report-level\nAll dated", 47.0, 23.0),
-        ("MM report-level\nNo CRS/ICANS", 69.0, 71.0),
+        ("MM report-level\nNo CRS/neuro.", 69.0, 71.0),
         ("MM reaction-coded\nAll dated", 59.0, 27.0),
-        ("MM reaction-coded\nNo CRS/ICANS", 84.0, 87.0),
-        ("Tipping bound A\n(undated: 7 vs 180 d)", 7.0, 180.0),
-        ("Tipping bound B\n(undated: 180 vs 7 d)", 180.0, 7.0),
+        ("MM reaction-coded\nNo CRS/neuro.", 84.0, 87.0),
+        ("Scenario A\n(undated: 7 vs 180 d)", 7.0, 180.0),
+        ("Scenario B\n(undated: 180 vs 7 d)", 180.0, 7.0),
     ]
     for i, (lab, v1, v2) in enumerate(t_rows):
         ax.plot([v1, v2], [i, i], color="#999999", lw=1.1, zorder=1)
@@ -682,11 +687,11 @@ def make_figure_4(v3, cohort):
             ax.text(v1, i - 0.24, f"{dr(v1,0)} d", ha="center", va="bottom", fontsize=5.9, color=NAVY, fontweight="bold")
             ax.text(v2, i + 0.24, f"{dr(v2,0)} d", ha="center", va="top", fontsize=5.9, color=VERM, fontweight="bold")
     ax.axhline(3.42, color="#888888", lw=0.65, ls=":")
-    ax.set_yticks(np.arange(len(t_rows))); ax.set_yticklabels([r[0] for r in t_rows], fontsize=5.9)
+    ax.set_yticks(np.arange(len(t_rows))); ax.set_yticklabels([r[0] for r in t_rows], fontsize=5.8)
     ax.set_xlim(-12, 206); ax.set_xticks([0, 30, 60, 90, 120, 150, 180])
     ax.set_ylim(-0.7, len(t_rows) - 0.3); ax.invert_yaxis()
-    ax.set_xlabel("Median case-date interval (days; deterministic bounds)", fontsize=6.8)
-    ax.set_title("Onset convergence & missing-date bounds", loc="left", fontsize=7.5, fontweight="bold")
+    ax.set_xlabel("Median case-date interval (days; illustrative scenarios)", fontsize=6.4)
+    ax.set_title("Onset convergence & missing-date scenarios", loc="left", fontsize=7.3, fontweight="bold")
     ax.legend(frameon=False, loc="upper right", fontsize=6.0)
     despine(ax); panel_letter(ax, "d", x=-0.34, y=1.05)
 
@@ -695,8 +700,8 @@ def make_figure_4(v3, cohort):
     p10 = axes[1, 0].get_position(); p11 = axes[1, 1].get_position()
     axes[0, 0].set_position([0.09, p00.y0, 0.39, p00.height])
     axes[0, 1].set_position([0.58, p01.y0, 0.39, p01.height])
-    axes[1, 0].set_position([0.23, p10.y0, 0.28, p10.height])
-    axes[1, 1].set_position([0.67, p11.y0, 0.30, p11.height])
+    axes[1, 0].set_position([0.265, p10.y0, 0.265, p10.height])
+    axes[1, 1].set_position([0.685, p11.y0, 0.29, p11.height])
 
     save_both(fig, "Figure_4")
 
@@ -898,8 +903,8 @@ def make_figure_s3(v3):
     si = ub["spearman_inf_severe"]
     ax.text(8.5, 38.5, f"Spearman ρ = {dr(si['rho'],3)} (P = {dr(si['p'],2)})", fontsize=6.2, fontweight="bold")
     ax.set_xlim(7, 43); ax.set_ylim(2, 41)
-    ax.set_xlabel("Verified FDA USPI Grade 3–4 / serious inf. (%)", fontsize=6.9)
-    ax.set_ylabel("FAERS severe-infection share (%)", fontsize=6.9)
+    ax.set_xlabel("Verified FDA USPI G3–4 / ≥3 / serious inf. (%)", fontsize=6.6)
+    ax.set_ylabel("FAERS infection-PT share (%)", fontsize=6.9)
     ax.set_title("FDA USPI infection (15 verified labels, N = 4,172)", loc="left", fontsize=7.3, fontweight="bold")
     ax.legend(frameon=False, loc="lower right", fontsize=5.8)
     despine(ax); panel_letter(ax, "b", x=-0.18, y=1.05)
@@ -940,7 +945,7 @@ def make_figure_s3(v3):
             fontsize=5.9, va="top", ha="left")
     ax.set_xlim(-0.8, 21.5); ax.set_ylim(0, 43.0)
     ax.set_xlabel("Largest single serious infection preferred term per 100 participants (ClinicalTrials.gov)", fontsize=6.9)
-    ax.set_ylabel("FAERS severe-infection share (%)", fontsize=6.9)
+    ax.set_ylabel("FAERS infection-PT share (%)", fontsize=6.9)
     ax.set_title("Audited ClinicalTrials.gov single experimental arms (10 products, N = 1,661)", loc="left", fontsize=7.4, fontweight="bold")
     ax.legend(frameon=False, loc="lower right", fontsize=6.0)
     despine(ax); panel_letter(ax, "c", x=-0.10, y=1.05)
@@ -958,7 +963,7 @@ def main():
     make_figure_s1(v3)
     make_figure_s2(v3)
     make_figure_s3(v3)
-    print("ALL 7 FIGURES GENERATED CLEANLY!")
+    print("ALL 7 MONOTONIC v3.0 FIGURES GENERATED CLEANLY!")
 
 
 if __name__ == "__main__":

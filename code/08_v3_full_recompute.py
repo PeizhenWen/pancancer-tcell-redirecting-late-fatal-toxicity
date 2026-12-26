@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-T-Cell Redirecting Therapy Pharmacovigilance Study — Full Double-Precision Pharmacovigilance Recomputation.
+Article 18 (v3.0 high-standard CII Upgrade) — Full Double-Precision Pharmacovigilance Recomputation.
 
 Computes from frozen raw data (_WORK/01_raw_data/ & primary_cohort_dedup_ps.csv.gz):
   1. Complete reaction-level attribution audit (fatal code 5, exclusive vs multi-fatal code 5,
@@ -34,12 +34,12 @@ import statsmodels.api as sm
 from scipy import optimize, special, stats
 
 ARTICLE_DIR = Path(__file__).resolve().parents[2]
-CODE_MAIN = ARTICLE_DIR / "_WORK" / "02_code" / "02_analyze_full.py"
+CODE_P02 = ARTICLE_DIR / "_WORK" / "02_code" / "02_analyze_p02_full.py"
 RES_DIR = ARTICLE_DIR / "_WORK" / "03_results"
 RAW_DIR = ARTICLE_DIR / "_WORK" / "01_raw_data"
 BY_DRUG = RAW_DIR / "primary" / "icsr_by_drug"
 
-spec = importlib.util.spec_from_file_location("pv_mod", CODE_MAIN)
+spec = importlib.util.spec_from_file_location("p02_mod", CODE_P02)
 p02 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(p02)
 
@@ -399,13 +399,17 @@ def bayesian_empirical_null_corrected(neg_stats, log_ror, se):
     z_plug0 = (log_ror - mu_mean) / se
     p_plug0 = float(2.0 * stats.norm.sf(abs(z_plug0)))
 
-    # Calibrated ROR using posterior mean mu and total variance se^2 + E[sigma^2]
+    # Calibrated crude-ROR interval incorporating full joint posterior uncertainty in both mu and sigma:
+    # total variance = se^2 + E[sigma^2 | data] + Var(mu | data)
     e_sig2 = float(np.sum(W * (sig_grid ** 2)))
-    se_total = math.sqrt(se ** 2 + e_sig2)
+    se_cond_mu = math.sqrt(se ** 2 + e_sig2)
+    se_total = math.sqrt(se ** 2 + e_sig2 + (mu_sd ** 2))
     cal_log_ror = log_ror - mu_mean
     cal_ror = math.exp(cal_log_ror)
     cal_lo = math.exp(cal_log_ror - 1.96 * se_total)
     cal_hi = math.exp(cal_log_ror + 1.96 * se_total)
+    cal_lo_cond = math.exp(cal_log_ror - 1.96 * se_cond_mu)
+    cal_hi_cond = math.exp(cal_log_ror + 1.96 * se_cond_mu)
 
     return {
         "n_total_neg_pts": len(neg_stats),
@@ -417,12 +421,15 @@ def bayesian_empirical_null_corrected(neg_stats, log_ror, se):
         "posterior_mean_sigma": sig_mean,
         "posterior_sd_sigma": sig_sd,
         "posterior_e_sigma2": e_sig2,
+        "se_total_full": se_total,
         "plug_in_p_sigma0": p_plug0,
         "posterior_predictive_p": post_pred_p,
         "calibrated_ror": cal_ror,
         "calibrated_ci_lo": cal_lo,
         "calibrated_ci_hi": cal_hi,
-        "integration_method": "Exact 101x101 uniform (mu in [-2.5,2.5], sigma in [0,2.0]) trapezoidal quadrature; mu~N(0,1), sigma~HalfNormal(0.35); 41-pt GH conditional binomial",
+        "calibrated_ci_lo_cond_mu": cal_lo_cond,
+        "calibrated_ci_hi_cond_mu": cal_hi_cond,
+        "integration_method": "Exact 101x101 uniform (mu in [-2.5,2.5], sigma in [0,2.0]) trapezoidal quadrature; mu~N(0,1), sigma~HalfNormal(0.35); 41-pt GH conditional binomial; calibrated crude-ROR 95% CI uses se_total=sqrt(se^2+E[sigma^2]+Var(mu))",
     }
 
 
@@ -563,8 +570,8 @@ def run_multiverse_dual(df, master, specs_dict):
             ("S10_EastAsia_Only", frame["is_east_asia"] == 1, "crude"),
             ("S11_Age_ge65", frame["age"] >= 65, "crude"),
             ("S12_Age_lt65", frame["age"] < 65, "crude"),
-            ("S13_Male_Only", frame["sex"] == "1", "crude"),
-            ("S14_Female_Only", frame["sex"] == "2", "crude"),
+            ("S13_Male_Only", frame["sex"] == "M", "crude"),
+            ("S14_Female_Only", frame["sex"] == "F", "crude"),
             ("S15_Era_Pre2024", frame["year"] <= 2023, "crude"),
             ("S16_Era_2024_2026", frame["year"] >= 2024, "crude"),
             ("S17_Launch_0_2yr_Weber", (frame["yrs_since_app"] >= 0) & (frame["yrs_since_app"] <= 2), "crude"),
@@ -662,7 +669,7 @@ def uspi_corrected_benchmark(df):
         ("epcoritamab", "EPKINLY", "EPCORE NHL-1 (LBCL)", 157, 51.0, 15.0, "Serious infections"),
         ("glofitamab", "COLUMVI", "NP30179", 145, 70.0, 10.0, "Grade 3-4 infections (serious 16%)"),
         ("mosunetuzumab", "LUNSUMIO", "GO29781 pooled", 218, 39.0, 14.0, "Grade 3-4 infections (serious 17%)"),
-        ("blinatumomab", "BLINCYTO", "R/R ALL pooled / TOWER", 267, 15.0, 25.0, "Serious infections (TOWER CRS 14%)"),
+        ("blinatumomab", "BLINCYTO", "TOWER (CRS) / ALL studies (inf.)", 267, 14.0, 25.0, "Serious infections (~25% ALL studies); TOWER CRS 14% (Sec. 5.1 pooled R/R ALL broad CRS 15%)"),
         ("tarlatamab", "IMDELLTRA", "DeLLphi-300/301/304 pooled", 473, 57.0, 14.0, "Grade 3-4 infections"),
         ("tebentafusp", "KIMMTRAK", "IMCgp100-202", 245, 89.0, None, "Not reported in USPI (excluded)"),
         ("axicabtagene ciloleucel", "YESCARTA", "ZUMA-1/5/7 NHL pooled", 422, 90.0, 17.0, "Grade >=3 infections"),
@@ -679,12 +686,13 @@ def uspi_corrected_benchmark(df):
         faers_crs = 100.0 * float(sub["CRS_HYPERINFLAM"].mean())
         faers_exact_crs = 100.0 * float(sub["exact_crs_pt"].mean())
         faers_inf = 100.0 * float(sub["SEVERE_INFECTION"].mean())
+        faers_inf_ser = 100.0 * float(((sub["SEVERE_INFECTION"] == 1) & (sub["is_serious"] == 1)).mean())
         faers_rx_fi = 100.0 * float(sub["rx_fatal_inf"].mean())
         out_rows.append({
             "drug": drug, "brand": brand, "dataset": ds, "label_n": ln,
             "uspi_crs_any_pct": crs_l, "uspi_g34_or_ser_inf_pct": inf_l, "inf_type": itype,
             "faers_n": int(len(sub)), "faers_crs_pct": faers_crs, "faers_exact_crs_pct": faers_exact_crs,
-            "faers_inf_pct": faers_inf, "faers_rx_fatal_inf_pct": faers_rx_fi,
+            "faers_inf_pct": faers_inf, "faers_inf_serious_pct": faers_inf_ser, "faers_rx_fatal_inf_pct": faers_rx_fi,
         })
 
     crs_df = pd.DataFrame([r for r in out_rows if r["uspi_crs_any_pct"] is not None])
@@ -693,6 +701,7 @@ def uspi_corrected_benchmark(df):
     rho_crs, p_crs = stats.spearmanr(crs_df["uspi_crs_any_pct"], crs_df["faers_crs_pct"])
     rho_ecrs, p_ecrs = stats.spearmanr(crs_df["uspi_crs_any_pct"], crs_df["faers_exact_crs_pct"])
     rho_inf, p_inf = stats.spearmanr(inf_df["uspi_g34_or_ser_inf_pct"], inf_df["faers_inf_pct"])
+    rho_inf_ser, p_inf_ser = stats.spearmanr(inf_df["uspi_g34_or_ser_inf_pct"], inf_df["faers_inf_serious_pct"])
     rho_rxfi, p_rxfi = stats.spearmanr(inf_df["uspi_g34_or_ser_inf_pct"], inf_df["faers_rx_fatal_inf_pct"])
 
     return {
@@ -703,6 +712,7 @@ def uspi_corrected_benchmark(df):
         "n_inf_products": int(len(inf_df)),
         "inf_aggregate_n": int(inf_df["label_n"].sum()),
         "spearman_inf_severe": {"rho": float(rho_inf), "p": float(p_inf)},
+        "spearman_inf_serious_only": {"rho": float(rho_inf_ser), "p": float(p_inf_ser)},
         "spearman_inf_rx_fatal": {"rho": float(rho_rxfi), "p": float(p_rxfi)},
         "rows": out_rows,
     }
@@ -719,6 +729,7 @@ def ctgov_audited_benchmark(df, master):
         enriched.append({
             **r,
             "faers_inf_pct_exact": 100.0 * float(sub["SEVERE_INFECTION"].mean()),
+            "faers_inf_serious_pct_exact": 100.0 * float(((sub["SEVERE_INFECTION"] == 1) & (sub["is_serious"] == 1)).mean()),
             "faers_rx_fatal_inf_pct_exact": 100.0 * float(sub["rx_fatal_inf"].mean()),
         })
     cdf = pd.DataFrame(enriched)
@@ -740,14 +751,16 @@ def ctgov_audited_benchmark(df, master):
         "n_products": int(len(cdf)),
         "total_at_risk_n": int(cdf["n_at_risk"].sum()),
         "max_single_pt_vs_faers_inf": corr_with_ci(cdf["max_single_infection_term_per_100"], cdf["faers_inf_pct_exact"]),
+        "max_single_pt_vs_faers_inf_serious": corr_with_ci(cdf["max_single_infection_term_per_100"], cdf["faers_inf_serious_pct_exact"]),
         "summed_pts_vs_faers_inf": corr_with_ci(cdf["term_sum_per_100"], cdf["faers_inf_pct_exact"]),
+        "summed_pts_vs_faers_inf_serious": corr_with_ci(cdf["term_sum_per_100"], cdf["faers_inf_serious_pct_exact"]),
         "max_single_pt_vs_faers_rx_fatal": corr_with_ci(cdf["max_single_infection_term_per_100"], cdf["faers_rx_fatal_inf_pct_exact"]),
         "rows": enriched,
     }
 
 
 def main():
-    print("=== FULL DOUBLE-PRECISION PHARMACOVIGILANCE RECOMPUTATION ===", flush=True)
+    print("=== A18 v3.0 FULL DOUBLE-PRECISION RECOMPUTATION ===", flush=True)
     df = pd.read_csv(RES_DIR / "primary_cohort_dedup_ps.csv.gz")
     df["id"] = df["id"].astype(str)
     master = json.loads((RES_DIR / "master_results.json").read_text(encoding="utf-8"))
@@ -775,6 +788,23 @@ def main():
                 pts = {str(rx.get("pt") or "").strip().lower() for rx in (rec.get("reacts") or []) if rx.get("pt")}
                 best_pts[rid] = ((ver, rcd), pts)
     raw_pt_map = {rid: v[1] for rid, v in best_pts.items()}
+
+    # Explicit secondary/therapy-related & T-cell SPM sensitivity indicators (A18-10)
+    EXPLICIT_SEC_SPM_PTS = {
+        "second primary malignancy", "secondary acute myeloid leukaemia",
+        "secondary malignancy", "therapy-related myeloid neoplasm",
+    }
+    TCELL_SPM_PTS = {
+        "anaplastic large-cell lymphoma", "angioimmunoblastic t-cell lymphoma",
+        "cutaneous t-cell lymphoma", "extranodal nk/t-cell lymphoma",
+        "hepatosplenic t-cell lymphoma", "peripheral t-cell lymphoma unspecified",
+        "t-cell leukaemia", "t-cell lymphoma",
+        "t-cell lymphoproliferative disorder", "t-cell type acute leukaemia",
+    }
+    EXPLICIT_SEC_OR_TCELL_PTS = EXPLICIT_SEC_SPM_PTS | TCELL_SPM_PTS
+    df["spm_explicit_sec_only"] = df["id"].map(lambda x: int(bool(raw_pt_map.get(x, set()) & EXPLICIT_SEC_SPM_PTS)))
+    df["spm_tcell_only"] = df["id"].map(lambda x: int(bool(raw_pt_map.get(x, set()) & TCELL_SPM_PTS)))
+    df["spm_explicit_sec_or_tcell"] = df["id"].map(lambda x: int(bool(raw_pt_map.get(x, set()) & EXPLICIT_SEC_OR_TCELL_PTS)))
 
     # Save enriched cohort CSV for R independent verification
     out_csv = RES_DIR / "v3_cohort_enriched.csv.gz"
@@ -809,10 +839,47 @@ def main():
     cilta_dneuro = df[(df["drug"] == "ciltacabtagene autoleucel") & (df["DELAYED_NEURO_MNT"] == 1)]
     cilta_dn_dated = cilta_dneuro[cilta_dneuro["has_tto"] == 1]["tto_days"]
 
+    # Product-level & reporting-channel breakdown of fatal-infection outcomes among MM report-level fatal infections (A18-03)
+    mm_rx_outcome_breakdown = {}
+    mm_grp_masks = [
+        ("MM_BCMA_TCE", df["target_axis"] == "MM_BCMA_CD3"),
+        ("MM_GPRC5D_TCE", df["target_axis"] == "MM_GPRC5D_CD3"),
+        ("MM_CILTA_CEL", df["drug"] == "ciltacabtagene autoleucel"),
+        ("MM_IDE_CEL", df["drug"] == "idecabtagene vicleucel"),
+    ]
+    ch_masks = [
+        ("ALL", pd.Series(True, index=df.index)),
+        ("US_HCP", (df["is_us"] == 1) & (df["is_hcp"] == 1)),
+        ("US_NonHCP", (df["is_us"] == 1) & (df["is_hcp"] == 0)),
+        ("NonUS_HCP", (df["is_us"] == 0) & (df["is_hcp"] == 1)),
+        ("NonUS_NonHCP", (df["is_us"] == 0) & (df["is_hcp"] == 0)),
+    ]
+    for gname, gmask in mm_grp_masks:
+        mm_rx_outcome_breakdown[gname] = {}
+        for chname, chmask in ch_masks:
+            sub_fi = df[gmask & chmask & leg]
+            nt = int(len(sub_fi))
+            if nt == 0:
+                mm_rx_outcome_breakdown[gname][chname] = {"n": 0, "coded5": 0, "unknown": 0, "nonfatal": 0}
+                continue
+            c5 = int((sub_fi["rx_fatal_inf"] == 1).sum())
+            nf = int(((sub_fi["rx_fatal_inf"] == 0) & (sub_fi["rx_nonfatal_inf"] == 1)).sum())
+            uk = int(((sub_fi["rx_fatal_inf"] == 0) & (sub_fi["rx_nonfatal_inf"] == 0)).sum())
+            mm_rx_outcome_breakdown[gname][chname] = {
+                "n": nt, "coded5": c5, "coded5_pct": 100.0 * c5 / nt,
+                "unknown": uk, "unknown_pct": 100.0 * uk / nt,
+                "nonfatal": nf, "nonfatal_pct": 100.0 * nf / nt,
+            }
+
     forensic = {
         "n_primary_cohort": int(len(df)),
         "n_fatal_reports": n_fatal_all,
         "fatal_pct": 100.0 * n_fatal_all / len(df),
+        "n_any_inf_pt": int((df["SEVERE_INFECTION"] == 1).sum()),
+        "n_any_inf_pt_serious": int(((df["SEVERE_INFECTION"] == 1) & (df["is_serious"] == 1)).sum()),
+        "n_any_inf_pt_nonserious": int(((df["SEVERE_INFECTION"] == 1) & (df["is_serious"] == 0)).sum()),
+        "pct_any_inf_pt_serious": 100.0 * float(((df["SEVERE_INFECTION"] == 1) & (df["is_serious"] == 1)).sum()) / float((df["SEVERE_INFECTION"] == 1).sum()),
+        "mm_rx_outcome_breakdown": mm_rx_outcome_breakdown,
         "n_report_level_fatal_inf": n_leg,
         "n_rx_fatal_inf": n_rx,
         "pct_rx_of_report_level": 100.0 * n_rx / n_leg,
@@ -912,9 +979,12 @@ def main():
         "SOLID_CD3_vs_AMIV__FATAL_INF": (solid_tce, amiv, "FATAL_SEVERE_INFECTION"),
         "SOLID_CD3_vs_AMIV__RX_FATAL_INF": (solid_tce, amiv, "rx_fatal_inf"),
         "PAN_CART_vs_TCE__SPM_HEM": (cart, tce, "SPM_HEM_TCELL"),
+        "PAN_CART_vs_TCE__SPM_EXPLICIT_SEC": (cart, tce, "spm_explicit_sec_only"),
+        "PAN_CART_vs_TCE__SPM_TCELL_ONLY": (cart, tce, "spm_tcell_only"),
+        "PAN_CART_vs_TCE__SPM_EXPLICIT_SEC_OR_TCELL": (cart, tce, "spm_explicit_sec_or_tcell"),
     }
 
-    print("3. Computing all 27 active-comparator contrasts...", flush=True)
+    print(f"3. Computing all {len(contrast_defs)} active-comparator contrasts...", flush=True)
     contrasts = {}
     for name, (m1, m2, ycol) in contrast_defs.items():
         crude = calc_crude_full(df, m1, m2, ycol)
@@ -1201,7 +1271,7 @@ def main():
 
     # Assemble full double-precision JSON
     out = {
-        "version": "v3.0_full_double_precision_recompute",
+        "version": "v4.0_Astra_Arbitrated_CII",
         "forensic_audit": forensic,
         "table1_rows": table1_rows,
         "per_product": per_product,
@@ -1224,7 +1294,7 @@ def main():
     print(f"SUCCESS: Wrote {out_path} ({out_path.stat().st_size:,} B)", flush=True)
 
     # Print crisp executive summary
-    print("\n=== KEY ESTIMATES (SINGLE-STEP ROUND_HALF_UP) ===")
+    print("\n=== KEY V3.0 NUMBERS (SINGLE-STEP ROUND_HALF_UP) ===")
     for k in [
         "MM_BCMA_vs_GPRC5D__RX_FATAL_INF",
         "MM_BCMA_vs_GPRC5D__RX_FATAL_INF_NO_MUCO",
